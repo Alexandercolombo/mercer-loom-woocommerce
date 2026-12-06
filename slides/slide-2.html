@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1600, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Mercer &amp; Loom | Slide 2: WooCommerce HPOS PHP 8.1+ &amp; theme.json v3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --putty: #F4F1EA;
+      --linen: #FCFBF8;
+      --stone: #EAE4D9;
+      --rule: #D6CEC0;
+      --rule-dark: #A89E8E;
+      --ink: #1D1C1A;
+      --bronze: #59534A;
+      --ochre-ink: #7A511D;
+      --ochre-rule: #9A6B2F;
+      --code-bg: #1D1C1A;
+      --code-bar: #282622;
+      --code-ink: #F4F1EA;
+      --code-kw: #E0BD86;
+      --code-str: #C6D5B4;
+      --code-cmt: #B6AA99;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    ::selection { background-color: var(--ink); color: var(--linen); }
+    :focus-visible { outline: 2px solid var(--ochre-ink); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 1200px;
+      max-width: 100%;
+      overflow: hidden;
+      overflow-x: clip;
+      background-color: var(--putty);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: var(--mono);
+      font-variant-ligatures: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    .slide {
+      width: 1600px;
+      height: 1200px;
+      padding: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .slide-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .slide-subtitle {
+      margin: 8px 0 0 0;
+      font-size: 16px;
+      color: var(--bronze);
+    }
+
+    .badge {
+      padding: 7px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--ochre-rule);
+      background-color: var(--stone);
+      color: var(--ochre-ink);
+      white-space: nowrap;
+      font-variant-ligatures: none;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 836px 592px;
+      gap: 28px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .code-panel {
+      background-color: var(--code-bg);
+      border: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .code-panel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 16px;
+      background-color: var(--code-bar);
+      border-bottom: 1px solid #3B3730;
+      font-size: 11.5px;
+      color: var(--code-cmt);
+    }
+
+    .code-panel-tag {
+      color: var(--code-kw);
+      white-space: nowrap;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 18px;
+      font-size: 11.6px;
+      line-height: 1.44;
+      color: var(--code-ink);
+      overflow: hidden;
+    }
+
+    .kw { color: var(--code-kw); }
+    .str { color: var(--code-str); }
+    .cmt { color: var(--code-cmt); }
+
+    /* Right column architectural blocks */
+    .diagram-panel {
+      background-color: var(--linen);
+      border: 1px solid var(--rule-dark);
+      padding: 16px 20px;
+    }
+
+    .panel-heading {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 25px;
+      line-height: 1.1;
+      margin: 0 0 10px 0;
+      color: var(--ink);
+    }
+
+    .token-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .token-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 12px;
+    }
+
+    .token-table tr:last-child td { border-bottom: none; padding-bottom: 0; }
+
+    .swatch-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .swatch-sq {
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--rule-dark);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--bronze);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <div>
+        <h1 class="slide-title">Inside WooCommerce HPOS PHP 8.1+ &amp; Locked theme.json v3</h1>
+        <p class="slide-subtitle">Strict typed cart hooks, HPOS order line-item CRUD persistence, nonce-gated REST freight estimation, and locked design tokens.</p>
+      </div>
+      <span class="badge nowrap">SLIDE 02 / ARCHITECTURE</span>
+    </header>
+
+    <main class="main-grid">
+      <!-- Left: PHP 8.1+ HPOS Plugin Code -->
+      <div class="col-stack">
+        <section class="code-panel" aria-label="HPOS compatibility and cart item hooks">
+          <div class="code-panel-bar mono">
+            <span>mercer-loom-spec-cart/mercer-loom-spec-cart.php</span>
+            <span class="code-panel-tag nowrap">HPOS + RE-ENTRY SAFE PRICING</span>
+          </div>
+          <pre><code><span class="kw">declare</span>(strict_types=1);
+<span class="kw">use</span> Automattic\WooCommerce\Utilities\FeaturesUtil;
+
+defined( <span class="str">'ABSPATH'</span> ) || exit;
+
+<span class="cmt">// 1. Declare native WooCommerce Custom Order Tables (HPOS) compatibility</span>
+add_action( <span class="str">'before_woocommerce_init'</span>, <span class="kw">static function</span> (): <span class="kw">void</span> {
+    <span class="kw">if</span> ( class_exists( FeaturesUtil::class ) ) {
+        FeaturesUtil::declare_compatibility( <span class="str">'custom_order_tables'</span>, __FILE__, <span class="kw">true</span> );
+    }
+} );
+
+<span class="cmt">// 2. Re-entry safe pricing: capture immutable catalog/sale base price once</span>
+<span class="kw">if</span> ( ! array_key_exists( self::BASE_PRICE_KEY, $cart-&gt;cart_contents[ $key ] ) ) {
+    $active = $product-&gt;get_price( <span class="str">'edit'</span> );
+    $cart-&gt;cart_contents[ $key ][ self::BASE_PRICE_KEY ] = is_numeric( $active )
+        ? max( 0.0, (<span class="kw">float</span>) $active ) : 0.0;
+}
+$base       = (<span class="kw">float</span>) $cart-&gt;cart_contents[ $key ][ self::BASE_PRICE_KEY ];
+$final_unit = round( max( 0.0, ( $base + $spec[<span class="str">'surcharge'</span>] ) * ( 1.0 - $rate ) ), 2 );
+$product-&gt;set_price( $final_unit );</code></pre>
+        </section>
+
+        <section class="code-panel" aria-label="HPOS order meta persistence, Block Checkout, and Order Again">
+          <div class="code-panel-bar mono">
+            <span>mercer-loom-spec-cart.php (HPOS CRUD, STORE API &amp; REST)</span>
+            <span class="code-panel-tag nowrap">CLASSIC + BLOCK CHECKOUT</span>
+          </div>
+          <pre><code><span class="cmt">// 3. Persist labels + raw keys for HPOS CRUD &amp; WooCommerce "Order again"</span>
+<span class="kw">public function</span> persist_line_item_meta(
+    WC_Order_Item_Product $item, <span class="kw">string</span> $key, <span class="kw">array</span> $vals, WC_Order $order
+): <span class="kw">void</span> {
+    $spec = $vals[ self::CART_ITEM_KEY ];
+    $item-&gt;add_meta_data( <span class="str">'Spec SKU'</span>, sanitize_text_field( $spec[<span class="str">'spec_sku'</span>] ), <span class="kw">true</span> );
+    $item-&gt;add_meta_data( <span class="str">'_ml_finish_key'</span>, sanitize_key( $spec[<span class="str">'finish_key'</span>] ), <span class="kw">true</span> );
+    $item-&gt;add_meta_data( <span class="str">'_ml_voltage_key'</span>, sanitize_key( $spec[<span class="str">'voltage_key'</span>] ), <span class="kw">true</span> );
+    $item-&gt;add_meta_data( <span class="str">'_ml_dimming_key'</span>, sanitize_key( $spec[<span class="str">'dimming_key'</span>] ), <span class="kw">true</span> );
+}
+
+<span class="cmt">// 4. Sync trade summary on both Classic Checkout and Block Checkout (Store API)</span>
+add_action( <span class="str">'woocommerce_checkout_create_order'</span>, <span class="kw">array</span>( $this, <span class="str">'persist_order_trade_summary'</span> ) );
+add_action( <span class="str">'woocommerce_store_api_checkout_update_order_meta'</span>, <span class="kw">array</span>( $this, <span class="str">'persist_order_trade_summary'</span> ) );
+add_filter( <span class="str">'woocommerce_order_again_cart_item_data'</span>, <span class="kw">array</span>( $this, <span class="str">'rebuild_order_again_cart_item_data'</span> ), 10, 3 );
+
+<span class="cmt">// 5. Destination-derived freight + net post-coupon waiver ($cart-&gt;get_cart_contents_total)</span>
+$zone_key = $this-&gt;resolve_freight_zone( $shipping_state, $chosen_methods );
+$estimate = $this-&gt;calculate_trade_freight( $units, $zone_key, (<span class="kw">float</span>) $cart-&gt;get_cart_contents_total() );</code></pre>
+        </section>
+      </div>
+
+      <!-- Right: HPOS Data Flow Diagram + theme.json v3 Lock -->
+      <div class="col-stack">
+        <section class="diagram-panel" aria-label="HPOS data flow diagram">
+          <h2 class="panel-heading">HPOS Request &amp; Order Meta Flow</h2>
+          <svg viewBox="0 0 546 292" width="100%" height="auto" role="img" aria-label="Vertical architectural flow from Product Configurator through Nonce and Allowlist Validation to HPOS Order Tables">
+            <rect x="0" y="0" width="546" height="292" fill="#FCFBF8"/>
+            <!-- Step 1 -->
+            <rect x="4" y="6" width="538" height="56" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.25"/>
+            <text x="18" y="30" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">01 / PDP FORM</text>
+            <text x="150" y="30" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Finish, Voltage, Dimming + wp_nonce_field()</text>
+            <text x="150" y="48" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">Escaped inputs with esc_attr() / esc_html()</text>
+
+            <line x1="273" y1="62" x2="273" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
+            <polygon points="268,76 273,83 278,76" fill="#9A6B2F"/>
+
+            <!-- Step 2 -->
+            <rect x="4" y="83" width="538" height="56" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.25"/>
+            <text x="18" y="107" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">02 / CART DATA</text>
+            <text x="150" y="107" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Allowlist Sanitizer &amp; Spec SKU Builder</text>
+            <text x="150" y="125" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">woocommerce_add_cart_item_data + get_item_data</text>
+
+            <line x1="273" y1="139" x2="273" y2="155" stroke="#9A6B2F" stroke-width="1.5"/>
+            <polygon points="268,153 273,160 278,153" fill="#9A6B2F"/>
+
+            <!-- Step 3 -->
+            <rect x="4" y="160" width="538" height="56" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.25"/>
+            <text x="18" y="184" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">03 / TOTALS</text>
+            <text x="150" y="184" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Single-Pass Trade Tier + Zone Crate Fee</text>
+            <text x="150" y="202" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">In-memory WC_Product cache (0 extra SQL queries)</text>
+
+            <line x1="273" y1="216" x2="273" y2="232" stroke="#9A6B2F" stroke-width="1.5"/>
+            <polygon points="268,230 273,237 278,230" fill="#9A6B2F"/>
+
+            <!-- Step 4 -->
+            <rect x="4" y="237" width="538" height="50" rx="2" fill="#1D1C1A" stroke="#1D1C1A" stroke-width="1.25"/>
+            <text x="18" y="260" fill="#E0BD86" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">04 / HPOS DB</text>
+            <text x="150" y="260" fill="#FCFBF8" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">wc_orders_meta &amp; wc_order_itemmeta</text>
+            <text x="150" y="276" fill="#D6CEC0" font-family="IBM Plex Mono, monospace" font-size="11">100% CRUD safe for WooCommerce 8.5 to 9.4+</text>
+          </svg>
+        </section>
+
+        <section class="code-panel" aria-label="theme.json v3 governance lock">
+          <div class="code-panel-bar mono">
+            <span>theme/theme.json</span>
+            <span class="code-panel-tag nowrap">SCHEMA V3 LOCKED</span>
+          </div>
+          <pre><code>{
+  <span class="str">"$schema"</span>: <span class="str">"https://schemas.wp.org/trunk/theme.json"</span>,
+  <span class="str">"version"</span>: 3,
+  <span class="str">"settings"</span>: {
+    <span class="str">"appearanceTools"</span>: <span class="kw">false</span>,
+    <span class="str">"color"</span>: { <span class="str">"custom"</span>: <span class="kw">false</span>, <span class="str">"defaultPalette"</span>: <span class="kw">false</span> },
+    <span class="str">"spacing"</span>: { <span class="str">"defaultSpacingSizes"</span>: <span class="kw">false</span> },
+    <span class="str">"typography"</span>: { <span class="str">"defaultFontSizes"</span>: <span class="kw">false</span> }
+  }
+}</code></pre>
+        </section>
+
+        <section class="diagram-panel" aria-label="Locked palette tokens">
+          <h2 class="panel-heading" style="margin-bottom:4px;">Locked Architectural Palette</h2>
+          <table class="token-table">
+            <tbody>
+              <tr>
+                <td><span class="swatch-cell"><span class="swatch-sq" style="background:#F4F1EA"></span>Warm Putty Canvas</span></td>
+                <td class="mono" style="text-align:right;">#F4F1EA</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-cell"><span class="swatch-sq" style="background:#FCFBF8"></span>Warm Linen Surface</span></td>
+                <td class="mono" style="text-align:right;">#FCFBF8</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-cell"><span class="swatch-sq" style="background:#1D1C1A"></span>Espresso Brass Ink</span></td>
+                <td class="mono" style="text-align:right;">#1D1C1A (16.7:1)</td>
+              </tr>
+              <tr>
+                <td><span class="swatch-cell"><span class="swatch-sq" style="background:#7A511D"></span>Burnished Ochre Ink</span></td>
+                <td class="mono" style="text-align:right;">#7A511D (6.5:1 AA+)</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span>Mercer &amp; Loom Concept Specimen | Fictional studio demonstrating clean WooCommerce HPOS engineering.</span>
+      <span class="mono nowrap">Requires at least: WP 6.6 | WooCommerce | PHP 8.1+</span>
+    </footer>
+  </div>
+</body>
+</html>

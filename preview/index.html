@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Mercer &amp; Loom | WooCommerce HPOS Trade-Spec Storefront Specimen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-putty: #F4F1EA;
+      --bg-linen: #FCFBF8;
+      --bg-stone: #EAE4D9;
+      --border-hairline: #D6CEC0;
+      --border-strong: #A89E8E;
+      --ink-primary: #1D1C1A;
+      --ink-secondary: #59534A;
+      --accent-ink: #7A511D;
+      --accent-rule: #9A6B2F;
+      --code-bg: #1D1C1A;
+      --code-surface: #272521;
+      --code-ink: #F4F1EA;
+      --code-muted: #B6AA99;
+      --code-keyword: #E0BD86;
+      --code-string: #C6D5B4;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius: 2px;
+      --container: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg-putty);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--ink-primary);
+      color: var(--bg-linen);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+
+    /* Top specimen mode bar */
+    .specimen-bar {
+      background-color: var(--bg-stone);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .specimen-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 9px;
+      flex-wrap: wrap;
+    }
+
+    .specimen-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+      font-variant-ligatures: none;
+    }
+
+    /* Main studio header */
+    .site-header {
+      background-color: var(--bg-linen);
+      border-bottom: 1px solid var(--border-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .site-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+      padding-block: 12px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink-primary);
+      background-color: var(--bg-putty);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      color: var(--ink-primary);
+      background-color: var(--bg-putty);
+      border-color: var(--border-strong);
+      font-weight: 600;
+    }
+
+    .bag-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--ink-primary);
+      color: var(--bg-linen);
+      border: 1px solid var(--ink-primary);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .bag-trigger:hover {
+      background-color: var(--accent-ink);
+      border-color: var(--accent-ink);
+    }
+
+    .bag-count {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 1px 7px;
+      background-color: var(--bg-linen);
+      color: var(--ink-primary);
+      border-radius: var(--radius);
+      font-variant-numeric: tabular-nums;
+      font-variant-ligatures: none;
+    }
+
+    /* Main workspace */
+    main {
+      padding-block: 30px 68px;
+    }
+
+    /* Storefront PDP split */
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .photo-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .photo-frame {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      padding: 12px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-linen);
+    }
+
+    .spec-cell {
+      padding: 16px 18px;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .spec-cell:last-child {
+      border-right: none;
+    }
+
+    .spec-cell-label {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .spec-cell-value {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Right configurator panel */
+    .configurator-panel {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      padding: 24px 28px;
+    }
+
+    .product-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 38px;
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      margin: 0 0 14px 0;
+      color: var(--ink-primary);
+    }
+
+    .product-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      padding-block: 11px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+    }
+
+    .price-display {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+    }
+
+    .sku-readout {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--accent-ink);
+      background-color: var(--bg-putty);
+      border: 1px solid var(--border-hairline);
+      padding: 4px 10px;
+      white-space: nowrap;
+      font-variant-ligatures: none;
+    }
+
+    .lead-readout {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .product-summary {
+      margin: 0 0 18px 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    .config-group {
+      margin-bottom: 16px;
+    }
+
+    .config-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .config-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .config-selected-value {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .finish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      padding: 12px;
+      background-color: var(--bg-putty);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-linen);
+    }
+
+    .option-btn[aria-checked="true"] {
+      background-color: var(--bg-linen);
+      border-color: var(--ink-primary);
+      box-shadow: inset 0 0 0 1px var(--ink-primary);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(29, 28, 26, 0.25);
+      flex-shrink: 0;
+    }
+
+    .swatch-aged-brass { background-color: #9C7D49; }
+    .swatch-bronze { background-color: #3F352C; }
+    .swatch-nickel { background-color: #ABA79E; }
+
+    .option-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .option-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .segment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .qty-action-row {
+      display: grid;
+      grid-template-columns: 128px minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .qty-stepper {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background-color: var(--bg-linen);
+      height: 48px;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background-color: var(--bg-putty);
+    }
+
+    .qty-input {
+      width: 100%;
+      border: none;
+      border-inline: 1px solid var(--border-hairline);
+      background: transparent;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .primary-cta {
+      height: 48px;
+      padding: 0 20px;
+      background-color: var(--ink-primary);
+      color: var(--bg-linen);
+      border: 1px solid var(--ink-primary);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .primary-cta:hover {
+      background-color: var(--accent-ink);
+      border-color: var(--accent-ink);
+    }
+
+    .tier-footnote-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    .text-action-btn {
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .text-action-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    /* Editorial ledger below PDP */
+    .ledger-section {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 48px;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.12;
+      margin: 0 0 20px 0;
+      color: var(--ink-primary);
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      font-size: 14px;
+      vertical-align: top;
+    }
+
+    .ledger-table tr:last-child th,
+    .ledger-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ledger-table th {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      width: 40%;
+    }
+
+    .ledger-table td {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .ledger-subhead {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin: 24px 0 10px 0;
+    }
+
+    /* Architecture tab */
+    .arch-intro {
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+
+    .arch-intro p {
+      margin: 12px 0 0 0;
+      color: var(--ink-secondary);
+      font-size: 15px;
+    }
+
+    .diagram-frame {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .code-browser {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 40px;
+    }
+
+    .code-tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-stone);
+    }
+
+    .code-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      font-variant-ligatures: none;
+    }
+
+    .code-tab-btn[aria-selected="true"] {
+      background-color: var(--bg-linen);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .code-meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background-color: var(--code-surface);
+      color: var(--code-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border-bottom: 1px solid #3A3630;
+      flex-wrap: wrap;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 22px 20px;
+      background-color: var(--code-bg);
+      color: var(--code-ink);
+      font-size: 13px;
+      line-height: 1.62;
+      overflow-x: auto;
+      max-width: 100%;
+      font-variant-ligatures: none;
+    }
+
+    .tok-kw { color: var(--code-keyword); }
+    .tok-str { color: var(--code-string); }
+    .tok-cmt { color: var(--code-muted); }
+
+    .matrix-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-linen);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .matrix-table thead th {
+      background-color: var(--bg-stone);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .matrix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background-color: var(--bg-putty);
+      border: 1px solid var(--accent-rule);
+      color: var(--accent-ink);
+      white-space: nowrap;
+      font-variant-ligatures: none;
+    }
+
+    /* Slide-out cart drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(29, 28, 26, 0.44);
+      z-index: 40;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-linen);
+      border-left: 1px solid var(--border-strong);
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 28px;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background-color: var(--bg-putty);
+      color: var(--ink-primary);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      background-color: var(--ink-primary);
+      color: var(--bg-linen);
+    }
+
+    .drawer-tier-banner {
+      padding: 12px 24px;
+      background-color: var(--bg-putty);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .drawer-tier-banner strong {
+      color: var(--accent-ink);
+    }
+
+    .drawer-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cart-empty {
+      padding: 36px 16px;
+      text-align: center;
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-putty);
+    }
+
+    .cart-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink-primary);
+    }
+
+    .cart-item-price {
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .cart-item-strike {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+
+    .cart-item-specs {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .cart-item-sku {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent-ink);
+      margin-top: 3px;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-stepper {
+      display: inline-grid;
+      grid-template-columns: 30px 38px 30px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      height: 32px;
+      background-color: var(--bg-putty);
+    }
+
+    .mini-stepper button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--ink-primary);
+    }
+
+    .mini-stepper span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-inline: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .remove-item-btn {
+      background: transparent;
+      border: none;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .remove-item-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 18px 24px 22px;
+      background-color: var(--bg-putty);
+    }
+
+    .freight-control {
+      margin-bottom: 16px;
+    }
+
+    .freight-control label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .freight-select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background-color: var(--bg-linen);
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .totals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .totals-row.discount {
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .totals-row.grand {
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .drawer-summary-btn {
+      width: 100%;
+      height: 44px;
+      background-color: var(--ink-primary);
+      color: var(--bg-linen);
+      border: 1px solid var(--ink-primary);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-summary-btn:hover {
+      background-color: var(--accent-ink);
+      border-color: var(--accent-ink);
+    }
+
+    .drawer-summary-note {
+      margin: 10px 0 0 0;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .summary-output {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--bg-linen);
+      border: 1px solid var(--accent-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-linen);
+      padding-block: 28px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .site-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive rules for tablet and 390px mobile */
+    @media (max-width: 980px) {
+      .pdp-grid,
+      .ledger-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 16px;
+      }
+
+      .site-header-inner {
+        flex-wrap: wrap;
+        gap: 10px;
+        min-height: auto;
+        padding-block: 10px;
+      }
+
+      .brand-name {
+        font-size: 24px;
+      }
+
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .nav-tab {
+        padding: 8px 6px;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .bag-trigger {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      main {
+        padding-block: 24px 48px;
+      }
+
+      .photo-frame {
+        padding: 8px;
+      }
+
+      .spec-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding: 12px 14px;
+      }
+
+      .spec-cell:last-child {
+        border-bottom: none;
+      }
+
+      .configurator-panel {
+        padding: 20px 16px;
+      }
+
+      .product-title {
+        font-size: 32px;
+      }
+
+      .finish-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .qty-action-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .diagram-frame {
+        padding: 14px;
+      }
+
+      .code-block {
+        font-size: 12px;
+        padding: 16px 14px;
+      }
+
+      .cart-drawer {
+        max-width: 100%;
+        border-left: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="page-shell">
+    <div class="specimen-bar">
+      <div class="container specimen-bar-inner">
+        <span class="specimen-tag">CONCEPT SPECIMEN | MERCER &amp; LOOM</span>
+        <span>Fictional architectural lighting storefront demonstrating WooCommerce HPOS custom cart architecture.</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <div class="brand-mark">
+          <span class="brand-name">Mercer &amp; Loom</span>
+          <span class="brand-sub">Architectural Lighting &amp; Cast Brass</span>
+        </div>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Specimen views">
+          <button type="button" class="nav-tab" role="tab" id="tab-storefront" aria-controls="panel-storefront" aria-selected="true">Storefront Configurator</button>
+          <button type="button" class="nav-tab" role="tab" id="tab-architecture" aria-controls="panel-architecture" aria-selected="false">HPOS &amp; PHP Architecture</button>
+        </nav>
+
+        <button type="button" class="bag-trigger" id="open-cart-btn" aria-haspopup="dialog" aria-controls="cart-drawer">
+          <span>Spec Bag</span>
+          <span class="bag-count" id="header-bag-count">2</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- PANEL 1: Interactive Storefront Configurator -->
+      <section id="panel-storefront" role="tabpanel" aria-labelledby="tab-storefront">
+        <div class="pdp-grid">
+          <div class="photo-column">
+            <div class="photo-frame">
+              <img src="./assets/mercer-loom-sconce.jpg" alt="Sutton Fluted Alabaster Sconce in Aged Brass mounted on warm limewash plaster wall above a walnut console" width="1344" height="768">
+            </div>
+
+            <div class="spec-strip" aria-label="Key fixture dimensions and material summary">
+              <div class="spec-cell">
+                <span class="spec-cell-label">Dimensions</span>
+                <span class="spec-cell-value tabular">14.5 H x 5.25 W x 3.75 D in</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell-label">Certification</span>
+                <span class="spec-cell-value">UL / cUL Damp Location</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-cell-label">Body Material</span>
+                <span class="spec-cell-value">Solid Cast Brass &amp; Alabaster</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="configurator-panel">
+            <h1 class="product-title">Sutton Fluted Alabaster Sconce</h1>
+
+            <div class="product-meta-row">
+              <span class="price-display tabular" id="live-unit-price">$680.00</span>
+              <span class="sku-readout" id="live-sku">ML-SC-04-AB-120-ELV</span>
+              <span class="lead-readout" id="live-lead-time">Lead time: 3 to 4 weeks</span>
+            </div>
+
+            <p class="product-summary">
+              Carved from solid Spanish alabaster with fine vertical fluting and seated in a hand-patinated cast brass backplate. Built to specification for hospitality corridors, residences, and architectural bath suites.
+            </p>
+
+            <div class="config-group">
+              <div class="config-label-row">
+                <span class="config-label" id="finish-group-label">Hardware Finish</span>
+                <span class="config-selected-value" id="selected-finish-label">Aged Brass (Included)</span>
+              </div>
+              <div class="finish-grid" role="radiogroup" aria-labelledby="finish-group-label">
+                <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="finish" data-value="aged-brass">
+                  <span class="swatch-row">
+                    <span class="swatch-dot swatch-aged-brass" aria-hidden="true"></span>
+                    <span class="option-title">Aged Brass</span>
+                  </span>
+                  <span class="option-sub tabular">Included | 3 to 4 wks</span>
+                </button>
+                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="finish" data-value="oil-rubbed-bronze">
+                  <span class="swatch-row">
+                    <span class="swatch-dot swatch-bronze" aria-hidden="true"></span>
+                    <span class="option-title">Oil-Rubbed Bronze</span>
+                  </span>
+                  <span class="option-sub tabular">+$45 | 4 to 5 wks</span>
+                </button>
+                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="finish" data-value="satin-nickel">
+                  <span class="swatch-row">
+                    <span class="swatch-dot swatch-nickel" aria-hidden="true"></span>
+                    <span class="option-title">Satin Nickel</span>
+                  </span>
+                  <span class="option-sub tabular">+$35 | 3 to 4 wks</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label-row">
+                <span class="config-label" id="voltage-group-label">Voltage Assembly</span>
+                <span class="config-selected-value" id="selected-voltage-label">120V UL (Included)</span>
+              </div>
+              <div class="segment-grid" role="radiogroup" aria-labelledby="voltage-group-label">
+                <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="voltage" data-value="120v-ul">
+                  <span class="option-title">120V UL (North America)</span>
+                  <span class="option-sub tabular">Included | Standard driver</span>
+                </button>
+                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="voltage" data-value="240v-ce">
+                  <span class="option-title">240V CE (Export)</span>
+                  <span class="option-sub tabular">+$40 | +1 week lead</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="config-group">
+              <div class="config-label-row">
+                <span class="config-label" id="dimming-group-label">Dimming Protocol</span>
+                <span class="config-selected-value" id="selected-dimming-label">ELV / Triac (Included)</span>
+              </div>
+              <div class="segment-grid" role="radiogroup" aria-labelledby="dimming-group-label">
+                <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="dimming" data-value="elv-triac">
+                  <span class="option-title">ELV / Triac</span>
+                  <span class="option-sub tabular">Included | Phase-cut</span>
+                </button>
+                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="dimming" data-value="0-10v-commercial">
+                  <span class="option-title">0-10V Commercial</span>
+                  <span class="option-sub tabular">+$65 | Lutron / BMS ready</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="qty-action-row">
+              <div class="qty-stepper" aria-label="Fixture quantity">
+                <button type="button" class="qty-btn" id="qty-dec" aria-label="Decrease quantity">-</button>
+                <input type="number" class="qty-input tabular" id="pdp-qty" value="2" min="1" max="48" aria-label="Quantity">
+                <button type="button" class="qty-btn" id="qty-inc" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="primary-cta tabular" id="add-to-bag-btn">Add to Spec Bag | $1,360.00</button>
+            </div>
+
+            <div class="tier-footnote-row">
+              <span>Trade tier applies automatically: 4 to 7 fixtures (10% off), 8+ fixtures (15% off).</span>
+              <button type="button" class="text-action-btn" id="reset-spec-btn">Reset to base spec</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ledger-section">
+          <div>
+            <h2 class="section-heading">Photometric &amp; Mounting Ledger</h2>
+            <table class="ledger-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Base Catalog SKU</th>
+                  <td class="mono">ML-SC-04</td>
+                </tr>
+                <tr>
+                  <th scope="row">Diffuser Material</th>
+                  <td>Natural fluted Spanish alabaster (unique mineral veining per cylinder)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Integrated Lamping</th>
+                  <td class="tabular">12W Warm-Dim LED Array, 2700K to 2200K, 95+ CRI</td>
+                </tr>
+                <tr>
+                  <th scope="row">Delivered Output</th>
+                  <td class="tabular">740 Lumens through frosted stone diffuser</td>
+                </tr>
+                <tr>
+                  <th scope="row">Backplate Footprint</th>
+                  <td class="tabular">14.5 in H x 5.25 in W, recessed J-box mounting plate included</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fixture Net Weight</th>
+                  <td class="tabular">8.4 lbs (shipped in double-wall foam-lined wood crate)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <h2 class="section-heading">Trade Tier &amp; Crated Freight</h2>
+            <table class="ledger-table">
+              <tbody>
+                <tr>
+                  <th scope="row">1 to 3 Fixtures</th>
+                  <td class="tabular">Standard Studio Rate (0% discount)</td>
+                </tr>
+                <tr>
+                  <th scope="row">4 to 7 Fixtures</th>
+                  <td class="tabular">Trade Tier I (10% automatic cart discount)</td>
+                </tr>
+                <tr>
+                  <th scope="row">8+ Fixtures</th>
+                  <td class="tabular">Trade Tier II (15% automatic cart discount)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Freight Waiver</th>
+                  <td class="tabular">Complimentary LTL crating on net orders $6,500+</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="ledger-subhead">Zone Crate Rates (Deterministic WooCommerce Fee Engine)</p>
+            <table class="ledger-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Northeast Studio Delivery</th>
+                  <td class="tabular">$65 base + $14 / unit (2 to 3 business days)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Midwest &amp; South LTL Crate</th>
+                  <td class="tabular">$110 base + $18 / unit (4 to 6 business days)</td>
+                </tr>
+                <tr>
+                  <th scope="row">West Coast LTL Crate</th>
+                  <td class="tabular">$145 base + $22 / unit (6 to 8 business days)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Brooklyn Foundry Dock Pickup</th>
+                  <td class="tabular">$0.00 (Ready at completion)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: WooCommerce HPOS & PHP Architecture -->
+      <section id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture" hidden>
+        <div class="arch-intro">
+          <h2 class="section-heading">WooCommerce HPOS Plugin &amp; Theme Architecture</h2>
+          <p>
+            Every interactive rule in the storefront preview maps directly to the installable PHP 8.1+ extension in <code class="mono">woocommerce-plugin/mercer-loom-spec-cart/mercer-loom-spec-cart.php</code> and the locked block theme specification in <code class="mono">theme/theme.json</code>. No page-builder bloat, no legacy <code class="mono">update_post_meta()</code> order writes, and zero N+1 product queries during cart totals calculation.
+          </p>
+        </div>
+
+        <div class="diagram-frame" aria-label="WooCommerce HPOS request and order metadata flow diagram">
+          <svg class="diagram-svg" viewBox="0 0 1120 156" role="img" aria-label="Flow from Product Configurator Form to Nonce and Allowlist Validation, Single-Pass Cart Pricing, and HPOS Order Tables">
+            <rect x="0" y="0" width="1120" height="156" fill="#FCFBF8"/>
+            <!-- Node 1 -->
+            <rect x="16" y="24" width="234" height="108" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.5"/>
+            <text x="34" y="54" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">01 / PDP FORM</text>
+            <text x="34" y="80" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Spec Selection &amp; Nonce</text>
+            <text x="34" y="104" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">ml_finish, ml_voltage</text>
+            <text x="34" y="120" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">wp_nonce_field()</text>
+
+            <!-- Arrow 1 -->
+            <line x1="250" y1="78" x2="296" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
+            <polygon points="296,73 306,78 296,83" fill="#9A6B2F"/>
+
+            <!-- Node 2 -->
+            <rect x="306" y="24" width="234" height="108" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.5"/>
+            <text x="324" y="54" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">02 / CART HOOKS</text>
+            <text x="324" y="80" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Allowlist &amp; Session</text>
+            <text x="324" y="104" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">add_cart_item_data</text>
+            <text x="324" y="120" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">get_item_data (esc_html)</text>
+
+            <!-- Arrow 2 -->
+            <line x1="540" y1="78" x2="586" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
+            <polygon points="586,73 596,78 586,83" fill="#9A6B2F"/>
+
+            <!-- Node 3 -->
+            <rect x="596" y="24" width="234" height="108" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.5"/>
+            <text x="614" y="54" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">03 / TOTALS ENGINE</text>
+            <text x="614" y="80" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Single-Pass Trade Tier</text>
+            <text x="614" y="104" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">before_calculate_totals</text>
+            <text x="614" y="120" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">Zero N+1 meta queries</text>
+
+            <!-- Arrow 3 -->
+            <line x1="830" y1="78" x2="876" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
+            <polygon points="876,73 886,78 876,83" fill="#9A6B2F"/>
+
+            <!-- Node 4 -->
+            <rect x="886" y="24" width="218" height="108" rx="2" fill="#1D1C1A" stroke="#1D1C1A" stroke-width="1.5"/>
+            <text x="904" y="54" fill="#E0BD86" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">04 / HPOS STORAGE</text>
+            <text x="904" y="80" fill="#FCFBF8" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">wc_orders &amp; Item Meta</text>
+            <text x="904" y="104" fill="#D6CEC0" font-family="IBM Plex Mono, monospace" font-size="11">$item-&gt;add_meta_data()</text>
+            <text x="904" y="120" fill="#D6CEC0" font-family="IBM Plex Mono, monospace" font-size="11">$order-&gt;update_meta_data()</text>
+          </svg>
+        </div>
+
+        <div class="code-browser">
+          <div class="code-tab-bar" role="tablist" aria-label="Plugin source excerpts">
+            <button type="button" class="code-tab-btn" role="tab" aria-selected="true" data-code-tab="hpos">1. HPOS &amp; Cart Hooks</button>
+            <button type="button" class="code-tab-btn" role="tab" aria-selected="false" data-code-tab="totals">2. Totals &amp; Order Meta</button>
+            <button type="button" class="code-tab-btn" role="tab" aria-selected="false" data-code-tab="rest">3. REST Freight &amp; Nonce</button>
+            <button type="button" class="code-tab-btn" role="tab" aria-selected="false" data-code-tab="theme">4. theme.json v3 Lock</button>
+          </div>
+
+          <div class="code-meta-strip">
+            <span id="code-file-path">woocommerce-plugin/mercer-loom-spec-cart/mercer-loom-spec-cart.php</span>
+            <span id="code-file-note">PHP 8.1+ | declare(strict_types=1)</span>
+          </div>
+
+          <pre class="code-block" id="code-panel-hpos"><code><span class="tok-kw">declare</span>(strict_types=1);
+<span class="tok-kw">namespace</span> MercerLoom\SpecCart;
+
+<span class="tok-kw">use</span> Automattic\WooCommerce\Utilities\FeaturesUtil;
+
+defined( <span class="tok-str">'ABSPATH'</span> ) || exit;
+
+<span class="tok-cmt">// Declare native WooCommerce High-Performance Order Storage compatibility.</span>
+add_action(
+    <span class="tok-str">'before_woocommerce_init'</span>,
+    <span class="tok-kw">static function</span> (): <span class="tok-kw">void</span> {
+        <span class="tok-kw">if</span> ( class_exists( FeaturesUtil::class ) ) {
+            FeaturesUtil::declare_compatibility( <span class="tok-str">'custom_order_tables'</span>, __FILE__, <span class="tok-kw">true</span> );
+        }
+    }
+);
+
+<span class="tok-cmt">// Unified eligibility check + strict nonce &amp; allowlist validation on eligible fixtures.</span>
+<span class="tok-kw">public function</span> capture_cart_item_data( <span class="tok-kw">array</span> $cart_item_data, <span class="tok-kw">int</span> $product_id, <span class="tok-kw">int</span> $variation_id ): <span class="tok-kw">array</span> {
+    $product = wc_get_product( $variation_id &gt; 0 ? $variation_id : $product_id );
+    <span class="tok-kw">if</span> ( ! $product <span class="tok-kw">instanceof</span> WC_Product || ! $this-&gt;is_configurable_product( $product ) ) {
+        <span class="tok-kw">return</span> $cart_item_data;
+    }
+
+    $parsed = $this-&gt;extract_strict_posted_specs();
+    <span class="tok-kw">if</span> ( <span class="tok-kw">null</span> === $parsed ) {
+        <span class="tok-kw">return</span> $cart_item_data;
+    }
+
+    $meta = $this-&gt;get_cached_product_meta( $product );
+    $spec = $this-&gt;build_spec_payload( $parsed[<span class="tok-str">'finish'</span>], $parsed[<span class="tok-str">'voltage'</span>], $parsed[<span class="tok-str">'dimming'</span>], $meta[<span class="tok-str">'base_sku'</span>], $meta[<span class="tok-str">'lead_weeks'</span>] );
+    $cart_item_data[ self::CART_ITEM_KEY ] = $spec;
+    $cart_item_data[<span class="tok-str">'ml_spec_hash'</span>]        = md5( $spec[<span class="tok-str">'spec_sku'</span>] );
+
+    <span class="tok-kw">return</span> $cart_item_data;
+}</code></pre>
+
+          <pre class="code-block" id="code-panel-totals" hidden><code><span class="tok-cmt">// Re-entry safe pricing: capture active catalog/sale price once on _ml_base_price.</span>
+<span class="tok-kw">foreach</span> ( $cart_contents <span class="tok-kw">as</span> $cart_item_key =&gt; $cart_item ) {
+    $product = $cart_item[<span class="tok-str">'data'</span>];
+    <span class="tok-kw">if</span> ( ! array_key_exists( self::BASE_PRICE_KEY, $cart-&gt;cart_contents[ $cart_item_key ] ) ) {
+        $active_price = $product-&gt;get_price( <span class="tok-str">'edit'</span> );
+        $cart-&gt;cart_contents[ $cart_item_key ][ self::BASE_PRICE_KEY ] = is_numeric( $active_price ) ? max( 0.0, (<span class="tok-kw">float</span>) $active_price ) : 0.0;
+    }
+    $base_price      = (<span class="tok-kw">float</span>) $cart-&gt;cart_contents[ $cart_item_key ][ self::BASE_PRICE_KEY ];
+    $configured_unit = $base_price + (<span class="tok-kw">float</span>) $cart_item[ self::CART_ITEM_KEY ][<span class="tok-str">'surcharge'</span>];
+    $product-&gt;set_price( round( max( 0.0, $configured_unit * ( 1.0 - $discount_rate ) ), 2 ) );
+}
+
+<span class="tok-cmt">// Persist labels + raw option keys for "Order again" &amp; sync Classic + Block Checkout.</span>
+add_action( <span class="tok-str">'woocommerce_checkout_create_order'</span>, <span class="tok-kw">array</span>( $this, <span class="tok-str">'persist_order_trade_summary'</span> ), 10, 1 );
+add_action( <span class="tok-str">'woocommerce_store_api_checkout_update_order_meta'</span>, <span class="tok-kw">array</span>( $this, <span class="tok-str">'persist_order_trade_summary'</span> ), 10, 1 );
+add_filter( <span class="tok-str">'woocommerce_order_again_cart_item_data'</span>, <span class="tok-kw">array</span>( $this, <span class="tok-str">'rebuild_order_again_cart_item_data'</span> ), 10, 3 );</code></pre>
+
+          <pre class="code-block" id="code-panel-rest" hidden><code><span class="tok-cmt">// Native WP REST JSON Schema validation + shared destination zone resolver.</span>
+register_rest_route(
+    self::REST_NAMESPACE,
+    <span class="tok-str">'/freight-estimate'</span>,
+    <span class="tok-kw">array</span>(
+        <span class="tok-str">'methods'</span>             =&gt; <span class="tok-str">'POST'</span>,
+        <span class="tok-str">'callback'</span>            =&gt; <span class="tok-kw">array</span>( $this, <span class="tok-str">'handle_freight_estimate_request'</span> ),
+        <span class="tok-str">'permission_callback'</span> =&gt; <span class="tok-kw">array</span>( $this, <span class="tok-str">'verify_rest_nonce'</span> ),
+        <span class="tok-str">'args'</span>                =&gt; <span class="tok-kw">array</span>(
+            <span class="tok-str">'unit_count'</span> =&gt; <span class="tok-kw">array</span>( <span class="tok-str">'required'</span> =&gt; <span class="tok-kw">true</span>, <span class="tok-str">'type'</span> =&gt; <span class="tok-str">'integer'</span>, <span class="tok-str">'minimum'</span> =&gt; 1, <span class="tok-str">'maximum'</span> =&gt; 200 ),
+            <span class="tok-str">'zone'</span>       =&gt; <span class="tok-kw">array</span>( <span class="tok-str">'required'</span> =&gt; <span class="tok-kw">false</span>, <span class="tok-str">'type'</span> =&gt; <span class="tok-str">'string'</span>, <span class="tok-str">'enum'</span> =&gt; array_keys( self::FREIGHT_ZONES ) ),
+            <span class="tok-str">'subtotal'</span>   =&gt; <span class="tok-kw">array</span>( <span class="tok-str">'required'</span> =&gt; <span class="tok-kw">true</span>, <span class="tok-str">'type'</span> =&gt; <span class="tok-str">'number'</span>, <span class="tok-str">'minimum'</span> =&gt; 0 ),
+        ),
+    )
+);
+
+<span class="tok-cmt">// Checkout fee engine resolves zone from customer shipping state / pickup + net cart total.</span>
+$zone_key     = $this-&gt;resolve_freight_zone( $shipping_state, $chosen_methods );
+$net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_total();</code></pre>
+
+          <pre class="code-block" id="code-panel-theme" hidden><code>{
+  <span class="tok-str">"$schema"</span>: <span class="tok-str">"https://schemas.wp.org/trunk/theme.json"</span>,
+  <span class="tok-str">"version"</span>: 3,
+  <span class="tok-str">"settings"</span>: {
+    <span class="tok-str">"appearanceTools"</span>: <span class="tok-kw">false</span>,
+    <span class="tok-str">"color"</span>: {
+      <span class="tok-str">"custom"</span>: <span class="tok-kw">false</span>,
+      <span class="tok-str">"customGradient"</span>: <span class="tok-kw">false</span>,
+      <span class="tok-str">"defaultPalette"</span>: <span class="tok-kw">false</span>,
+      <span class="tok-str">"palette"</span>: [
+        { <span class="tok-str">"slug"</span>: <span class="tok-str">"putty"</span>, <span class="tok-str">"color"</span>: <span class="tok-str">"#F4F1EA"</span> },
+        { <span class="tok-str">"slug"</span>: <span class="tok-str">"linen"</span>, <span class="tok-str">"color"</span>: <span class="tok-str">"#FCFBF8"</span> },
+        { <span class="tok-str">"slug"</span>: <span class="tok-str">"espresso"</span>, <span class="tok-str">"color"</span>: <span class="tok-str">"#1D1C1A"</span> },
+        { <span class="tok-str">"slug"</span>: <span class="tok-str">"ochre-ink"</span>, <span class="tok-str">"color"</span>: <span class="tok-str">"#7A511D"</span> }
+      ]
+    },
+    <span class="tok-str">"spacing"</span>: { <span class="tok-str">"defaultSpacingSizes"</span>: <span class="tok-kw">false</span>, <span class="tok-str">"customSpacingSize"</span>: <span class="tok-kw">false</span> },
+    <span class="tok-str">"typography"</span>: { <span class="tok-str">"defaultFontSizes"</span>: <span class="tok-kw">false</span>, <span class="tok-str">"customFontSize"</span>: <span class="tok-kw">false</span> }
+  }
+}</code></pre>
+        </div>
+
+        <h2 class="section-heading">HPOS &amp; Security Verification Matrix</h2>
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Engineering Check</th>
+                <th scope="col">Implementation Contract</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HPOS Order Table Compatibility</td>
+                <td class="mono">FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true)</td>
+                <td><span class="status-pill">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td>Zero Legacy Post-Meta Order Writes</td>
+                <td>All order metadata written via <code class="mono">$order-&gt;update_meta_data()</code> and <code class="mono">$item-&gt;add_meta_data()</code></td>
+                <td><span class="status-pill">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td>Re-Entry Safe &amp; Sale-Aware Pricing</td>
+                <td>Captures immutable <code class="mono">_ml_base_price</code> before first <code class="mono">set_price()</code>; preserves active sale prices &amp; $0 items</td>
+                <td><span class="status-pill">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td>Classic, Block Checkout &amp; Order Again</td>
+                <td>Hooks <code class="mono">woocommerce_store_api_checkout_update_order_meta</code> &amp; <code class="mono">woocommerce_order_again_cart_item_data</code></td>
+                <td><span class="status-pill">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td>Escaped Output Contract</td>
+                <td>Every frontend label and line item uses <code class="mono">esc_html()</code>, <code class="mono">esc_attr()</code>, and <code class="mono">wp_kses_post()</code></td>
+                <td><span class="status-pill">VERIFIED</span></td>
+              </tr>
+              <tr>
+                <td>Locked Design System Governance</td>
+                <td><code class="mono">theme.json</code> v3 disables custom colors, default sizes, and gradients</td>
+                <td><span class="status-pill">VERIFIED</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <span>Mercer &amp; Loom is a fictional architectural lighting studio built as a WooCommerce HPOS portfolio concept specimen.</span>
+        <span>No orders, customer accounts, or payment transactions are processed on this preview.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Accessible Slide-Out AJAX Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="cart-drawer-title">Specification Bag</h2>
+      <button type="button" class="drawer-close" id="close-cart-btn" aria-label="Close specification bag">&times;</button>
+    </div>
+
+    <div class="drawer-tier-banner" id="drawer-tier-banner">
+      Add 2 more fixtures to unlock <strong>10% Trade Tier I</strong> pricing.
+    </div>
+
+    <div class="drawer-body" id="cart-items-list"></div>
+
+    <div class="drawer-footer">
+      <div class="freight-control">
+        <label for="cart-freight-zone">Crated Freight Zone Estimator</label>
+        <select id="cart-freight-zone" class="freight-select">
+          <option value="northeast">Northeast Studio Delivery ($65 + $14 / unit)</option>
+          <option value="midwest-south">Midwest &amp; South LTL Crate ($110 + $18 / unit)</option>
+          <option value="west-coast">West Coast LTL Crate ($145 + $22 / unit)</option>
+          <option value="commercial-dock">Brooklyn Foundry Dock Pickup ($0)</option>
+        </select>
+      </div>
+
+      <div class="totals-list" aria-live="polite">
+        <div class="totals-row">
+          <span>Fixtures Subtotal</span>
+          <span class="tabular" id="cart-subtotal">$1,360.00</span>
+        </div>
+        <div class="totals-row discount" id="cart-discount-row" hidden>
+          <span id="cart-discount-label">Trade Tier I (10% off)</span>
+          <span class="tabular" id="cart-discount-val">-$0.00</span>
+        </div>
+        <div class="totals-row">
+          <span id="cart-freight-label">Estimated Freight (2 to 3 business days)</span>
+          <span class="tabular" id="cart-freight-val">$93.00</span>
+        </div>
+        <div class="totals-row grand">
+          <span>Estimated Project Total</span>
+          <span class="tabular" id="cart-grand-total">$1,453.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="drawer-summary-btn" id="generate-summary-btn">Generate Spec Sheet Summary (Preview)</button>
+      <div class="summary-output" id="summary-output" hidden></div>
+      <p class="drawer-summary-note">
+        Interactive cart preview only. No checkout is submitted and no payment details are collected.
+      </p>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const BASE_PRICE = 680;
+      const BASE_LEAD_WEEKS = 3;
+      const BASE_SKU = "ML-SC-04";
+
+      const FINISHES = {
+        "aged-brass": { label: "Aged Brass", code: "AB", delta: 0, leadOffset: 0 },
+        "oil-rubbed-bronze": { label: "Oil-Rubbed Bronze", code: "OB", delta: 45, leadOffset: 1 },
+        "satin-nickel": { label: "Satin Nickel", code: "SN", delta: 35, leadOffset: 0 }
+      };
+
+      const VOLTAGES = {
+        "120v-ul": { label: "120V UL", code: "120", delta: 0, leadOffset: 0 },
+        "240v-ce": { label: "240V CE", code: "240", delta: 40, leadOffset: 1 }
+      };
+
+      const DIMMING = {
+        "elv-triac": { label: "ELV / Triac", code: "ELV", delta: 0 },
+        "0-10v-commercial": { label: "0-10V Commercial", code: "010V", delta: 65 }
+      };
+
+      const FREIGHT_ZONES = {
+        "northeast": { label: "Northeast Studio Delivery", baseFee: 65, perUnit: 14, transit: "2 to 3 business days" },
+        "midwest-south": { label: "Midwest & South LTL Crate", baseFee: 110, perUnit: 18, transit: "4 to 6 business days" },
+        "west-coast": { label: "West Coast LTL Crate", baseFee: 145, perUnit: 22, transit: "6 to 8 business days" },
+        "commercial-dock": { label: "Brooklyn Foundry Dock Pickup", baseFee: 0, perUnit: 0, transit: "Ready at completion" }
+      };
+
+      const state = {
+        finish: "aged-brass",
+        voltage: "120v-ul",
+        dimming: "elv-triac",
+        qty: 2,
+        zone: "northeast",
+        cart: [
+          {
+            finish: "aged-brass",
+            voltage: "120v-ul",
+            dimming: "elv-triac",
+            qty: 2
+          }
+        ]
+      };
+
+      let lastOpener = null;
+
+      const pageShell = document.getElementById("page-shell");
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cartBackdrop = document.getElementById("cart-backdrop");
+      const openCartBtn = document.getElementById("open-cart-btn");
+      const closeCartBtn = document.getElementById("close-cart-btn");
+      const headerBagCount = document.getElementById("header-bag-count");
+
+      const liveUnitPrice = document.getElementById("live-unit-price");
+      const liveSku = document.getElementById("live-sku");
+      const liveLeadTime = document.getElementById("live-lead-time");
+      const selectedFinishLabel = document.getElementById("selected-finish-label");
+      const selectedVoltageLabel = document.getElementById("selected-voltage-label");
+      const selectedDimmingLabel = document.getElementById("selected-dimming-label");
+      const pdpQtyInput = document.getElementById("pdp-qty");
+      const addToBagBtn = document.getElementById("add-to-bag-btn");
+      const resetSpecBtn = document.getElementById("reset-spec-btn");
+
+      const cartItemsList = document.getElementById("cart-items-list");
+      const drawerTierBanner = document.getElementById("drawer-tier-banner");
+      const freightZoneSelect = document.getElementById("cart-freight-zone");
+      const cartSubtotalEl = document.getElementById("cart-subtotal");
+      const cartDiscountRow = document.getElementById("cart-discount-row");
+      const cartDiscountLabel = document.getElementById("cart-discount-label");
+      const cartDiscountVal = document.getElementById("cart-discount-val");
+      const cartFreightLabel = document.getElementById("cart-freight-label");
+      const cartFreightVal = document.getElementById("cart-freight-val");
+      const cartGrandTotal = document.getElementById("cart-grand-total");
+      const generateSummaryBtn = document.getElementById("generate-summary-btn");
+      const summaryOutput = document.getElementById("summary-output");
+
+      function formatCurrency(amount) {
+        return "$" + amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function computeSpec(finishKey, voltageKey, dimmingKey) {
+        const f = FINISHES[finishKey];
+        const v = VOLTAGES[voltageKey];
+        const d = DIMMING[dimmingKey];
+        const unitPrice = BASE_PRICE + f.delta + v.delta + d.delta;
+        const minWeeks = BASE_LEAD_WEEKS + f.leadOffset + v.leadOffset;
+        const sku = BASE_SKU + "-" + f.code + "-" + v.code + "-" + d.code;
+        return {
+          finishLabel: f.label,
+          finishDelta: f.delta,
+          voltageLabel: v.label,
+          voltageDelta: v.delta,
+          dimmingLabel: d.label,
+          dimmingDelta: d.delta,
+          unitPrice: unitPrice,
+          leadLabel: minWeeks + " to " + (minWeeks + 1) + " weeks",
+          sku: sku
+        };
+      }
+
+      function resolveDiscountRate(totalUnits) {
+        if (totalUnits >= 8) return 0.15;
+        if (totalUnits >= 4) return 0.10;
+        return 0;
+      }
+
+      function renderConfigurator() {
+        const spec = computeSpec(state.finish, state.voltage, state.dimming);
+        liveUnitPrice.textContent = formatCurrency(spec.unitPrice);
+        liveSku.textContent = spec.sku;
+        liveLeadTime.textContent = "Lead time: " + spec.leadLabel;
+
+        selectedFinishLabel.textContent = spec.finishLabel + (spec.finishDelta > 0 ? " (+$" + spec.finishDelta + ")" : " (Included)");
+        selectedVoltageLabel.textContent = spec.voltageLabel + (spec.voltageDelta > 0 ? " (+$" + spec.voltageDelta + ")" : " (Included)");
+        selectedDimmingLabel.textContent = spec.dimmingLabel + (spec.dimmingDelta > 0 ? " (+$" + spec.dimmingDelta + ")" : " (Included)");
+
+        pdpQtyInput.value = String(state.qty);
+        addToBagBtn.textContent = "Add to Spec Bag | " + formatCurrency(spec.unitPrice * state.qty);
+
+        document.querySelectorAll(".option-btn[data-group]").forEach(function (btn) {
+          const group = btn.getAttribute("data-group");
+          const val = btn.getAttribute("data-value");
+          btn.setAttribute("aria-checked", state[group] === val ? "true" : "false");
+        });
+      }
+
+      function renderCart() {
+        const totalUnits = state.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        headerBagCount.textContent = String(totalUnits);
+
+        const discountRate = resolveDiscountRate(totalUnits);
+
+        if (totalUnits === 0) {
+          drawerTierBanner.innerHTML = "Add 4+ fixtures for <strong>10% Trade Tier I</strong> or 8+ for <strong>15% Trade Tier II</strong>.";
+        } else if (totalUnits < 4) {
+          const needed = 4 - totalUnits;
+          drawerTierBanner.innerHTML = "Add " + needed + " more fixture" + (needed === 1 ? "" : "s") + " to unlock <strong>10% Trade Tier I</strong> pricing.";
+        } else if (totalUnits < 8) {
+          const needed = 8 - totalUnits;
+          drawerTierBanner.innerHTML = "<strong>Trade Tier I (10% off) active.</strong> Add " + needed + " more for 15% Trade Tier II.";
+        } else {
+          drawerTierBanner.innerHTML = "<strong>Trade Tier II (15% off) active</strong> across all configured fixtures.";
+        }
+
+        cartItemsList.innerHTML = "";
+
+        if (state.cart.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "cart-empty";
+          empty.textContent = "Your specification bag is empty. Configure a fixture to estimate trade pricing and crated freight.";
+          cartItemsList.appendChild(empty);
+        }
+
+        let rawSubtotal = 0;
+
+        state.cart.forEach(function (item, idx) {
+          const spec = computeSpec(item.finish, item.voltage, item.dimming);
+          const lineRaw = spec.unitPrice * item.qty;
+          const lineNet = Math.round(lineRaw * (1 - discountRate) * 100) / 100;
+          rawSubtotal += lineRaw;
+
+          const row = document.createElement("div");
+          row.className = "cart-item";
+
+          const priceHtml = discountRate > 0
+            ? '<span class="cart-item-strike">' + formatCurrency(lineRaw) + '</span>' + formatCurrency(lineNet)
+            : formatCurrency(lineRaw);
+
+          row.innerHTML =
+            '<div class="cart-item-top">' +
+              '<div class="cart-item-name">Sutton Fluted Alabaster Sconce</div>' +
+              '<div class="cart-item-price tabular">' + priceHtml + '</div>' +
+            '</div>' +
+            '<div class="cart-item-specs">' +
+              spec.finishLabel + ' / ' + spec.voltageLabel + ' / ' + spec.dimmingLabel + '<br>' +
+              'Lead time: ' + spec.leadLabel + '<br>' +
+              '<span class="cart-item-sku">' + spec.sku + '</span>' +
+            '</div>' +
+            '<div class="cart-item-controls">' +
+              '<div class="mini-stepper">' +
+                '<button type="button" data-cart-dec="' + idx + '" aria-label="Decrease quantity for ' + spec.sku + '">-</button>' +
+                '<span class="tabular">' + item.qty + '</span>' +
+                '<button type="button" data-cart-inc="' + idx + '" aria-label="Increase quantity for ' + spec.sku + '">+</button>' +
+              '</div>' +
+              '<button type="button" class="remove-item-btn" data-cart-remove="' + idx + '">Remove</button>' +
+            '</div>';
+
+          cartItemsList.appendChild(row);
+        });
+
+        const discountAmount = Math.round(rawSubtotal * discountRate * 100) / 100;
+        const netSubtotal = Math.round((rawSubtotal - discountAmount) * 100) / 100;
+        const zone = FREIGHT_ZONES[state.zone];
+        const freightWaived = totalUnits === 0 || state.zone === "commercial-dock" || netSubtotal >= 6500;
+        const freightFee = freightWaived ? 0 : zone.baseFee + (totalUnits * zone.perUnit);
+        const grandTotal = netSubtotal + freightFee;
+
+        cartSubtotalEl.textContent = formatCurrency(rawSubtotal);
+
+        if (discountAmount > 0) {
+          cartDiscountRow.hidden = false;
+          cartDiscountLabel.textContent = discountRate >= 0.15 ? "Trade Tier II (15% off)" : "Trade Tier I (10% off)";
+          cartDiscountVal.textContent = "-" + formatCurrency(discountAmount);
+        } else {
+          cartDiscountRow.hidden = true;
+        }
+
+        cartFreightLabel.textContent = "Estimated Freight (" + zone.transit + ")";
+        cartFreightVal.textContent = totalUnits === 0 ? "$0.00" : (freightWaived ? "Waived ($0.00)" : formatCurrency(freightFee));
+        cartGrandTotal.textContent = formatCurrency(grandTotal);
+        summaryOutput.hidden = true;
+      }
+
+      function getFocusableInDrawer() {
+        return Array.from(
+          cartDrawer.querySelectorAll('button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) {
+          return !el.hidden && el.offsetParent !== null;
+        });
+      }
+
+      function openDrawer(opener) {
+        lastOpener = opener || document.activeElement;
+        cartBackdrop.hidden = false;
+        cartDrawer.hidden = false;
+        pageShell.inert = true;
+        document.body.style.overflow = "hidden";
+        closeCartBtn.focus();
+      }
+
+      function closeDrawer() {
+        cartBackdrop.hidden = true;
+        cartDrawer.hidden = true;
+        pageShell.inert = false;
+        document.body.style.overflow = "";
+        if (lastOpener && typeof lastOpener.focus === "function") {
+          lastOpener.focus();
+        }
+      }
+
+      document.querySelectorAll(".option-btn[data-group]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const group = btn.getAttribute("data-group");
+          const value = btn.getAttribute("data-value");
+          state[group] = value;
+          renderConfigurator();
+        });
+      });
+
+      document.getElementById("qty-dec").addEventListener("click", function () {
+        state.qty = Math.max(1, state.qty - 1);
+        renderConfigurator();
+      });
+
+      document.getElementById("qty-inc").addEventListener("click", function () {
+        state.qty = Math.min(48, state.qty + 1);
+        renderConfigurator();
+      });
+
+      pdpQtyInput.addEventListener("change", function () {
+        const parsed = parseInt(pdpQtyInput.value, 10);
+        state.qty = Number.isFinite(parsed) ? Math.max(1, Math.min(48, parsed)) : 1;
+        renderConfigurator();
+      });
+
+      resetSpecBtn.addEventListener("click", function () {
+        state.finish = "aged-brass";
+        state.voltage = "120v-ul";
+        state.dimming = "elv-triac";
+        state.qty = 1;
+        renderConfigurator();
+      });
+
+      addToBagBtn.addEventListener("click", function () {
+        const existing = state.cart.find(function (item) {
+          return item.finish === state.finish && item.voltage === state.voltage && item.dimming === state.dimming;
+        });
+        if (existing) {
+          existing.qty = Math.min(48, existing.qty + state.qty);
+        } else {
+          state.cart.push({
+            finish: state.finish,
+            voltage: state.voltage,
+            dimming: state.dimming,
+            qty: state.qty
+          });
+        }
+        renderCart();
+        openDrawer(addToBagBtn);
+      });
+
+      cartItemsList.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        if (target.hasAttribute("data-cart-dec")) {
+          const idx = parseInt(target.getAttribute("data-cart-dec"), 10);
+          if (state.cart[idx].qty > 1) {
+            state.cart[idx].qty -= 1;
+          } else {
+            state.cart.splice(idx, 1);
+          }
+          renderCart();
+        } else if (target.hasAttribute("data-cart-inc")) {
+          const idx = parseInt(target.getAttribute("data-cart-inc"), 10);
+          state.cart[idx].qty = Math.min(48, state.cart[idx].qty + 1);
+          renderCart();
+        } else if (target.hasAttribute("data-cart-remove")) {
+          const idx = parseInt(target.getAttribute("data-cart-remove"), 10);
+          state.cart.splice(idx, 1);
+          renderCart();
+        }
+      });
+
+      freightZoneSelect.addEventListener("change", function () {
+        state.zone = freightZoneSelect.value;
+        renderCart();
+      });
+
+      generateSummaryBtn.addEventListener("click", function () {
+        if (state.cart.length === 0) {
+          summaryOutput.textContent = "No fixtures in bag yet.";
+          summaryOutput.hidden = false;
+          return;
+        }
+        const lines = state.cart.map(function (item) {
+          const s = computeSpec(item.finish, item.voltage, item.dimming);
+          return item.qty + "x " + s.sku + " (" + s.finishLabel + ", " + s.voltageLabel + ", " + s.dimmingLabel + ")";
+        });
+        summaryOutput.textContent = "PREVIEW SPEC SUMMARY (NO ORDER PLACED)\n" + lines.join("\n") + "\nEstimated Total: " + cartGrandTotal.textContent;
+        summaryOutput.hidden = false;
+      });
+
+      openCartBtn.addEventListener("click", function () {
+        openDrawer(openCartBtn);
+      });
+
+      closeCartBtn.addEventListener("click", closeDrawer);
+      cartBackdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", function (event) {
+        if (cartDrawer.hidden) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (event.key === "Tab") {
+          const focusable = getFocusableInDrawer();
+          if (focusable.length === 0) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      // Top view tabs
+      const mainTabs = [
+        { tab: document.getElementById("tab-storefront"), panel: document.getElementById("panel-storefront") },
+        { tab: document.getElementById("tab-architecture"), panel: document.getElementById("panel-architecture") }
+      ];
+
+      mainTabs.forEach(function (entry) {
+        entry.tab.addEventListener("click", function () {
+          mainTabs.forEach(function (item) {
+            const active = item.tab === entry.tab;
+            item.tab.setAttribute("aria-selected", active ? "true" : "false");
+            item.panel.hidden = !active;
+          });
+        });
+      });
+
+      // Architecture code inspector tabs
+      const codeMeta = {
+        hpos: {
+          path: "woocommerce-plugin/mercer-loom-spec-cart/mercer-loom-spec-cart.php",
+          note: "PHP 8.1+ | HPOS Declaration & Cart Item Data"
+        },
+        totals: {
+          path: "woocommerce-plugin/mercer-loom-spec-cart/mercer-loom-spec-cart.php",
+          note: "PHP 8.1+ | Single-Pass Totals & HPOS Order CRUD"
+        },
+        rest: {
+          path: "woocommerce-plugin/mercer-loom-spec-cart/mercer-loom-spec-cart.php",
+          note: "WP REST API | X-WP-Nonce Permission Gate"
+        },
+        theme: {
+          path: "woocommerce-plugin/mercer-loom-spec-cart/theme/theme.json",
+          note: "WordPress theme.json v3 | Locked Design Tokens"
+        }
+      };
+
+      const codeFilePath = document.getElementById("code-file-path");
+      const codeFileNote = document.getElementById("code-file-note");
+
+      document.querySelectorAll(".code-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-code-tab");
+          document.querySelectorAll(".code-tab-btn").forEach(function (b) {
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          ["hpos", "totals", "rest", "theme"].forEach(function (k) {
+            document.getElementById("code-panel-" + k).hidden = k !== key;
+          });
+          codeFilePath.textContent = codeMeta[key].path;
+          codeFileNote.textContent = codeMeta[key].note;
+        });
+      });
+
+      renderConfigurator();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

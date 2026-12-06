@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1600, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Mercer &amp; Loom | Slide 3: Staging-First WooCommerce Delivery &amp; QA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --putty: #F4F1EA;
+      --linen: #FCFBF8;
+      --stone: #EAE4D9;
+      --rule: #D6CEC0;
+      --rule-dark: #A89E8E;
+      --ink: #1D1C1A;
+      --bronze: #59534A;
+      --ochre-ink: #7A511D;
+      --ochre-rule: #9A6B2F;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    ::selection { background-color: var(--ink); color: var(--linen); }
+    :focus-visible { outline: 2px solid var(--ochre-ink); outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 1600px;
+      height: 1200px;
+      max-width: 100%;
+      overflow: hidden;
+      overflow-x: clip;
+      background-color: var(--putty);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-variant-ligatures: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    .slide {
+      width: 1600px;
+      height: 1200px;
+      padding: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .slide-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 46px;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      margin: 0;
+    }
+
+    .slide-subtitle {
+      margin: 8px 0 0 0;
+      font-size: 16px;
+      color: var(--bronze);
+    }
+
+    .badge {
+      padding: 7px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--ochre-rule);
+      background-color: var(--stone);
+      color: var(--ochre-ink);
+      white-space: nowrap;
+      font-variant-ligatures: none;
+    }
+
+    /* 3-Phase Delivery Strip */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .phase-box {
+      background-color: var(--linen);
+      border: 1px solid var(--rule-dark);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phase-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ochre-ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .phase-h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .phase-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--bronze);
+      font-size: 14px;
+      line-height: 1.62;
+    }
+
+    .phase-list li { margin-bottom: 6px; }
+    .phase-list li:last-child { margin-bottom: 0; }
+
+    /* QA Checklist + Handover Split */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 944px 484px;
+      gap: 28px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .qa-panel {
+      background-color: var(--linen);
+      border: 1px solid var(--rule-dark);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 0 0 16px 0;
+    }
+
+    .qa-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--rule);
+    }
+
+    .qa-table th,
+    .qa-table td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--rule);
+      text-align: left;
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+
+    .qa-table thead th {
+      background-color: var(--stone);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .qa-table tbody tr:last-child td { border-bottom: none; }
+
+    .pill-pass {
+      display: inline-block;
+      padding: 3px 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      background-color: var(--putty);
+      border: 1px solid var(--ochre-rule);
+      color: var(--ochre-ink);
+      white-space: nowrap;
+    }
+
+    /* Right panel: Handover Deliverables */
+    .handover-panel {
+      background-color: var(--ink);
+      color: var(--putty);
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .handover-h2 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 30px;
+      line-height: 1.1;
+      margin: 0 0 14px 0;
+      color: var(--linen);
+    }
+
+    .handover-intro {
+      margin: 0 0 20px 0;
+      font-size: 14px;
+      color: #D6CEC0;
+      line-height: 1.55;
+    }
+
+    .deliverable-row {
+      padding: 12px 0;
+      border-top: 1px solid #3B3730;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .deliverable-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--linen);
+    }
+
+    .deliverable-path {
+      font-size: 12px;
+      color: #E0BD86;
+    }
+
+    .handover-foot {
+      padding-top: 16px;
+      border-top: 1px solid #3B3730;
+      font-size: 12.5px;
+      color: #D6CEC0;
+      line-height: 1.45;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--bronze);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <div>
+        <h1 class="slide-title">Staging-First WooCommerce Delivery &amp; Checkout QA</h1>
+        <p class="slide-subtitle">Zero-downtime customization methodology for high-AOV architectural, furniture, and specialty WooCommerce stores.</p>
+      </div>
+      <span class="badge nowrap">SLIDE 03 / WORKFLOW &amp; QA</span>
+    </header>
+
+    <section class="phase-grid" aria-label="Three-phase staging delivery workflow">
+      <div class="phase-box">
+        <div class="phase-num">
+          <span class="nowrap">PHASE 01</span>
+          <span class="nowrap">STAGING CLONE</span>
+        </div>
+        <h2 class="phase-h2">Audit &amp; HPOS Baseline</h2>
+        <ul class="phase-list">
+          <li>Clone live catalog and order tables to an isolated staging environment before touching production.</li>
+          <li>Audit active plugins for HPOS compatibility, legacy <span class="mono">wp_postmeta</span> queries, and cart bottlenecks.</li>
+          <li>Document pricing tiers, SKU formats, and freight rules in a single written engineering spec.</li>
+        </ul>
+      </div>
+
+      <div class="phase-box">
+        <div class="phase-num">
+          <span class="nowrap">PHASE 02</span>
+          <span class="nowrap">ISOLATED PLUGIN</span>
+        </div>
+        <h2 class="phase-h2">Custom Extension Build</h2>
+        <ul class="phase-list">
+          <li>Ship all configurator, pricing, and shipping logic in a scoped PHP 8.1+ plugin with zero theme edits.</li>
+          <li>Enforce server-side allowlists, <span class="mono">wp_verify_nonce</span> checks, and escaped templates.</li>
+          <li>Lock design tokens inside <span class="mono">theme.json</span> v3 so future page updates stay visually consistent.</li>
+        </ul>
+      </div>
+
+      <div class="phase-box">
+        <div class="phase-num">
+          <span class="nowrap">PHASE 03</span>
+          <span class="nowrap">RELEASE GATE</span>
+        </div>
+        <h2 class="phase-h2">Zero-Downtime QA</h2>
+        <ul class="phase-list">
+          <li>Verify cart sessions, trade discounts, and HPOS order item metadata across test orders.</li>
+          <li>Validate keyboard navigation, modal focus trapping, and 390px mobile zero-overflow layouts.</li>
+          <li>Deploy during a low-traffic window with a tested rollback tag and plain-English handover notes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="lower-grid" aria-label="HPOS checklist and deliverable handover">
+      <div class="qa-panel">
+        <h2 class="section-h2">HPOS Compatibility &amp; Checkout Verification Matrix</h2>
+        <table class="qa-table">
+          <thead>
+            <tr>
+              <th scope="col">Verification Gate</th>
+              <th scope="col">What Is Verified Before Production Release</th>
+              <th scope="col">Gate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HPOS Feature Flag</strong></td>
+              <td><span class="mono">FeaturesUtil::declare_compatibility('custom_order_tables')</span> active</td>
+              <td><span class="pill-pass nowrap">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Order Metadata CRUD</strong></td>
+              <td>Finish, voltage, dimming, and Spec SKU persist to <span class="mono">wc_order_itemmeta</span></td>
+              <td><span class="pill-pass nowrap">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pricing &amp; Fee Determinism</strong></td>
+              <td>Single-pass <span class="mono">woocommerce_before_calculate_totals</span> with zero N+1 DB calls</td>
+              <td><span class="pill-pass nowrap">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Security &amp; Escaping</strong></td>
+              <td>Nonce verification on form + REST route; <span class="mono">esc_html</span> / <span class="mono">esc_attr</span> enforced</td>
+              <td><span class="pill-pass nowrap">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Modal &amp; Mobile QA</strong></td>
+              <td>Cart drawer traps focus with <span class="mono">inert</span> background; 390px viewport <span class="mono">scrollWidth === 390</span></td>
+              <td><span class="pill-pass nowrap">PASS</span></td>
+            </tr>
+            <tr>
+              <td><strong>Theme Token Lock</strong></td>
+              <td><span class="mono">theme.json</span> v3 disables custom colors, default sizes, and gradients</td>
+              <td><span class="pill-pass nowrap">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="handover-panel" aria-label="Specimen deliverables included">
+        <div>
+          <h2 class="handover-h2">Deliverable Handover Package</h2>
+          <p class="handover-intro">Every custom WooCommerce build ships as clean, maintainable code you own outright without recurring subscription plugins.</p>
+
+          <div class="deliverable-row">
+            <span class="deliverable-name">Installable WooCommerce HPOS Extension</span>
+            <span class="deliverable-path mono">woocommerce-plugin/mercer-loom-spec-cart/</span>
+          </div>
+          <div class="deliverable-row">
+            <span class="deliverable-name">Locked Block Theme Specification</span>
+            <span class="deliverable-path mono">theme/theme.json (Schema v3)</span>
+          </div>
+          <div class="deliverable-row">
+            <span class="deliverable-name">Interactive Storefront &amp; Drawer Preview</span>
+            <span class="deliverable-path mono">preview/index.html (1440px &amp; 390px QA)</span>
+          </div>
+          <div class="deliverable-row">
+            <span class="deliverable-name">Automated Regression Verifier</span>
+            <span class="deliverable-path mono">tests/verify.mjs (Zero dependencies)</span>
+          </div>
+        </div>
+
+        <div class="handover-foot">
+          Honest Specimen Note: Mercer &amp; Loom is a fictional architectural lighting brand created to demonstrate WooCommerce HPOS code craft and staging QA rigor.
+        </div>
+      </aside>
+    </section>
+
+    <footer class="slide-footer">
+      <span>Mercer &amp; Loom Concept Specimen | Alexander Colombo, Senior WordPress &amp; WooCommerce Developer</span>
+      <span class="mono nowrap">Zero paid-client claims | Staging-first workflow</span>
+    </footer>
+  </div>
+</body>
+</html>
