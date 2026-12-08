@@ -7,29 +7,35 @@
   <title>Mercer &amp; Loom | WooCommerce HPOS Trade-Spec Storefront Specimen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-putty: #F4F1EA;
+      --espresso-deep: #120E0C;
+      --espresso: #191411;
+      --espresso-elevated: #231D19;
+      --espresso-rule: #342A23;
+      --espresso-muted: #B9ADA0;
+      --bg-travertine: #F5F1E8;
       --bg-linen: #FCFBF8;
-      --bg-stone: #EAE4D9;
-      --border-hairline: #D6CEC0;
-      --border-strong: #A89E8E;
-      --ink-primary: #1D1C1A;
-      --ink-secondary: #59534A;
-      --accent-ink: #7A511D;
-      --accent-rule: #9A6B2F;
-      --code-bg: #1D1C1A;
-      --code-surface: #272521;
-      --code-ink: #F4F1EA;
-      --code-muted: #B6AA99;
+      --bg-stone: #EAE3D6;
+      --border-hairline: #D8CFC0;
+      --border-strong: #A89C8B;
+      --ink-primary: #191411;
+      --ink-secondary: #5B5349;
+      --brass-accent: #9A6B32;
+      --brass-dark: #7A511D;
+      --brass-light: #D0A66C;
+      --code-bg: #191411;
+      --code-surface: #231D19;
+      --code-ink: #F5F1E8;
+      --code-muted: #B9ADA0;
       --code-keyword: #E0BD86;
       --code-string: #C6D5B4;
       --font-display: "Cormorant Garamond", Georgia, serif;
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
       --radius: 2px;
-      --container: 1240px;
+      --container: 1260px;
     }
 
     *, *::before, *::after {
@@ -45,7 +51,7 @@
       padding: 0;
       max-width: 100%;
       overflow-x: clip;
-      background-color: var(--bg-putty);
+      background-color: var(--bg-travertine);
       color: var(--ink-primary);
       font-family: var(--font-body);
       font-size: 16px;
@@ -54,12 +60,12 @@
     }
 
     ::selection {
-      background-color: var(--ink-primary);
+      background-color: var(--espresso);
       color: var(--bg-linen);
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent-ink);
+      outline: 2px solid var(--brass-accent);
       outline-offset: 2px;
     }
 
@@ -100,12 +106,12 @@
       padding-inline: 32px;
     }
 
-    /* Top specimen mode bar */
+    /* Top specimen mode bar (Deep Espresso) */
     .specimen-bar {
-      background-color: var(--bg-stone);
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 13px;
-      color: var(--ink-secondary);
+      background-color: var(--espresso-deep);
+      border-bottom: 1px solid var(--espresso-rule);
+      font-size: 12.5px;
+      color: var(--espresso-muted);
     }
 
     .specimen-bar-inner {
@@ -113,21 +119,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-block: 9px;
+      padding-block: 8px;
       flex-wrap: wrap;
     }
 
     .specimen-tag {
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-primary);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--brass-light);
       font-variant-ligatures: none;
     }
 
-    /* Main studio header */
+    /* Main editorial header (Deep Espresso-Charcoal #191411) */
     .site-header {
-      background-color: var(--bg-linen);
-      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--espresso);
+      border-bottom: 1px solid var(--espresso-rule);
       position: sticky;
       top: 0;
       z-index: 20;
@@ -138,61 +145,66 @@
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      min-height: 72px;
+      min-height: 76px;
       padding-block: 12px;
     }
 
     .brand-mark {
       display: flex;
       align-items: baseline;
-      gap: 12px;
+      gap: 14px;
       text-decoration: none;
-      color: var(--ink-primary);
+      color: var(--bg-linen);
       flex-shrink: 0;
     }
 
     .brand-name {
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 28px;
+      font-weight: 600;
+      font-size: 30px;
       line-height: 1;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.01em;
+      color: var(--bg-linen);
     }
 
     .brand-sub {
-      font-size: 12px;
-      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-light);
       white-space: nowrap;
+      font-variant-ligatures: none;
     }
 
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .nav-tab {
       background: transparent;
       border: 1px solid transparent;
       border-radius: var(--radius);
-      padding: 9px 14px;
-      font-size: 14px;
+      padding: 9px 15px;
+      font-size: 13.5px;
       font-weight: 500;
-      color: var(--ink-secondary);
+      color: var(--espresso-muted);
       cursor: pointer;
       white-space: nowrap;
       transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .nav-tab:hover {
-      color: var(--ink-primary);
-      background-color: var(--bg-putty);
+      color: var(--bg-linen);
+      background-color: var(--espresso-elevated);
     }
 
     .nav-tab[aria-selected="true"] {
-      color: var(--ink-primary);
-      background-color: var(--bg-putty);
-      border-color: var(--border-strong);
+      color: var(--bg-linen);
+      background-color: var(--espresso-elevated);
+      border-color: var(--brass-accent);
       font-weight: 600;
     }
 
@@ -200,29 +212,29 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background-color: var(--ink-primary);
+      background-color: var(--brass-accent);
       color: var(--bg-linen);
-      border: 1px solid var(--ink-primary);
+      border: 1px solid var(--brass-accent);
       border-radius: var(--radius);
       padding: 10px 16px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .bag-trigger:hover {
-      background-color: var(--accent-ink);
-      border-color: var(--accent-ink);
+      background-color: var(--brass-dark);
+      border-color: var(--brass-light);
     }
 
     .bag-count {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       padding: 1px 7px;
-      background-color: var(--bg-linen);
-      color: var(--ink-primary);
+      background-color: var(--espresso);
+      color: var(--bg-linen);
       border-radius: var(--radius);
       font-variant-numeric: tabular-nums;
       font-variant-ligatures: none;
@@ -230,46 +242,180 @@
 
     /* Main workspace */
     main {
-      padding-block: 30px 68px;
+      padding-block: 0;
+    }
+
+    .pdp-section {
+      padding-block: 28px 60px;
+    }
+
+    .pdp-breadcrumb {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .pdp-breadcrumb-path {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pdp-breadcrumb-sep {
+      color: var(--brass-accent);
+    }
+
+    .pdp-breadcrumb-current {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .pdp-series-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--brass-dark);
+      font-variant-ligatures: none;
     }
 
     /* Storefront PDP split */
     .pdp-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
       align-items: start;
     }
 
     .photo-column {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 16px;
     }
 
     .photo-frame {
+      position: relative;
       background-color: var(--bg-linen);
       border: 1px solid var(--border-hairline);
       padding: 12px;
     }
 
-    .photo-frame img {
+    .photo-stage-wrap {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-stone);
+    }
+
+    .photo-frame .main-hero-img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
       object-position: center 42%;
+      transition: opacity 0.2s ease;
+    }
+
+    .photo-frame .main-hero-img.is-closeup {
+      object-position: center 38%;
+    }
+
+    .photo-frame .main-hero-img.is-corridor {
+      object-position: center center;
+    }
+
+    .photo-view-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--espresso);
+      color: var(--bg-linen);
+      border: 1px solid var(--espresso-rule);
+      padding: 5px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-variant-ligatures: none;
+    }
+
+    .photo-view-badge strong {
+      color: var(--brass-light);
+      font-weight: 500;
+    }
+
+    /* Gallery thumbnail strip */
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .thumb-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .thumb-btn:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-stone);
+    }
+
+    .thumb-btn[aria-pressed="true"] {
+      border-color: var(--espresso);
+      box-shadow: inset 0 0 0 1px var(--espresso);
+      background-color: var(--bg-linen);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+
+    .thumb-btn.thumb-corridor img {
+      object-position: center center;
+    }
+
+    .thumb-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      padding-inline: 2px;
+    }
+
+    .thumb-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      padding-inline: 2px;
+      font-variant-ligatures: none;
     }
 
     .spec-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-hairline);
       background-color: var(--bg-linen);
     }
 
     .spec-cell {
-      padding: 16px 18px;
+      padding: 15px 16px;
       border-right: 1px solid var(--border-hairline);
     }
 
@@ -279,14 +425,18 @@
 
     .spec-cell-label {
       display: block;
-      font-size: 12px;
-      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
       margin-bottom: 4px;
+      font-variant-ligatures: none;
     }
 
     .spec-cell-value {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-primary);
     }
@@ -295,14 +445,25 @@
     .configurator-panel {
       background-color: var(--bg-linen);
       border: 1px solid var(--border-hairline);
-      padding: 24px 28px;
+      border-top: 3px solid var(--brass-accent);
+      padding: 26px 28px;
+    }
+
+    .product-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin-bottom: 8px;
+      font-variant-ligatures: none;
     }
 
     .product-title {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 38px;
-      line-height: 1.05;
+      font-size: 40px;
+      line-height: 1.03;
       letter-spacing: -0.015em;
       margin: 0 0 14px 0;
       color: var(--ink-primary);
@@ -313,15 +474,15 @@
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
-      gap: 10px 18px;
-      padding-block: 11px;
+      gap: 10px 16px;
+      padding-block: 12px;
       border-top: 1px solid var(--border-hairline);
       border-bottom: 1px solid var(--border-hairline);
       margin-bottom: 14px;
     }
 
     .price-display {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--ink-primary);
@@ -329,9 +490,9 @@
 
     .sku-readout {
       font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent-ink);
-      background-color: var(--bg-putty);
+      font-size: 12.5px;
+      color: var(--brass-dark);
+      background-color: var(--bg-travertine);
       border: 1px solid var(--border-hairline);
       padding: 4px 10px;
       white-space: nowrap;
@@ -348,7 +509,7 @@
       margin: 0 0 18px 0;
       font-size: 14.5px;
       color: var(--ink-secondary);
-      line-height: 1.56;
+      line-height: 1.58;
     }
 
     .config-group {
@@ -360,7 +521,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .config-label {
@@ -370,8 +531,9 @@
     }
 
     .config-selected-value {
-      font-size: 13px;
-      color: var(--ink-secondary);
+      font-size: 12.5px;
+      color: var(--brass-dark);
+      font-weight: 500;
     }
 
     .finish-grid {
@@ -387,7 +549,7 @@
       gap: 6px;
       width: 100%;
       padding: 12px;
-      background-color: var(--bg-putty);
+      background-color: var(--bg-travertine);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius);
       text-align: left;
@@ -402,8 +564,8 @@
 
     .option-btn[aria-checked="true"] {
       background-color: var(--bg-linen);
-      border-color: var(--ink-primary);
-      box-shadow: inset 0 0 0 1px var(--ink-primary);
+      border-color: var(--espresso);
+      box-shadow: inset 0 0 0 1px var(--espresso);
     }
 
     .swatch-row {
@@ -417,12 +579,12 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      border: 1px solid rgba(29, 28, 26, 0.25);
+      border: 1px solid rgba(25, 20, 17, 0.3);
       flex-shrink: 0;
     }
 
     .swatch-aged-brass { background-color: #9C7D49; }
-    .swatch-bronze { background-color: #3F352C; }
+    .swatch-bronze { background-color: #362C24; }
     .swatch-nickel { background-color: #ABA79E; }
 
     .option-title {
@@ -433,7 +595,7 @@
     }
 
     .option-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-secondary);
     }
 
@@ -447,7 +609,7 @@
       display: grid;
       grid-template-columns: 128px minmax(0, 1fr);
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
     .qty-stepper {
@@ -471,7 +633,7 @@
     }
 
     .qty-btn:hover {
-      background-color: var(--bg-putty);
+      background-color: var(--bg-travertine);
     }
 
     .qty-input {
@@ -489,19 +651,20 @@
     .primary-cta {
       height: 48px;
       padding: 0 20px;
-      background-color: var(--ink-primary);
+      background-color: var(--espresso);
       color: var(--bg-linen);
-      border: 1px solid var(--ink-primary);
+      border: 1px solid var(--espresso);
       border-radius: var(--radius);
       font-size: 14px;
       font-weight: 600;
+      letter-spacing: 0.01em;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .primary-cta:hover {
-      background-color: var(--accent-ink);
-      border-color: var(--accent-ink);
+      background-color: var(--brass-accent);
+      border-color: var(--brass-accent);
     }
 
     .tier-footnote-row {
@@ -512,7 +675,7 @@
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border-hairline);
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-secondary);
       flex-wrap: wrap;
     }
@@ -521,9 +684,9 @@
       background: transparent;
       border: none;
       padding: 4px 0;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--accent-ink);
+      color: var(--brass-dark);
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
@@ -533,23 +696,273 @@
       color: var(--ink-primary);
     }
 
-    /* Editorial ledger below PDP */
-    .ledger-section {
-      margin-top: 56px;
-      padding-top: 44px;
-      border-top: 1px solid var(--border-hairline);
+    /* Full-Bleed Dark Espresso In-Situ Hospitality Gallery Band */
+    .insitu-band {
+      background-color: var(--espresso);
+      color: var(--bg-linen);
+      border-top: 1px solid var(--espresso-rule);
+      border-bottom: 1px solid var(--espresso-rule);
+      padding-block: 72px;
+    }
+
+    .insitu-header {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 48px;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .band-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin: 0 0 10px 0;
+      font-variant-ligatures: none;
+    }
+
+    .insitu-heading {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 42px;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--bg-linen);
+    }
+
+    .insitu-copy {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--espresso-muted);
+    }
+
+    .insitu-media-frame {
+      background-color: var(--espresso-deep);
+      border: 1px solid var(--espresso-rule);
+      padding: 12px;
+      margin-bottom: 24px;
+    }
+
+    .insitu-media-frame img {
+      width: 100%;
+      aspect-ratio: 21 / 10;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    .insitu-callouts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .insitu-callout-card {
+      background-color: var(--espresso-elevated);
+      border: 1px solid var(--espresso-rule);
+      border-top: 2px solid var(--brass-accent);
+      padding: 18px 20px;
+    }
+
+    .insitu-callout-k {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 6px;
+      font-variant-ligatures: none;
+    }
+
+    .insitu-callout-v {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--bg-linen);
+      margin-bottom: 6px;
+    }
+
+    .insitu-callout-d {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--espresso-muted);
+    }
+
+    /* Finish Library & Materiality Strip */
+    .finish-library-section {
+      padding-block: 68px 24px;
+    }
+
+    .library-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow-light {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-dark);
+      margin: 0 0 8px 0;
+      font-variant-ligatures: none;
     }
 
     .section-heading {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 32px;
-      line-height: 1.12;
-      margin: 0 0 20px 0;
+      font-size: 36px;
+      line-height: 1.08;
+      margin: 0;
       color: var(--ink-primary);
+    }
+
+    .library-subcopy {
+      margin: 0;
+      max-width: 440px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .material-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .material-card {
+      background-color: var(--bg-linen);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+
+    .material-card.is-active {
+      border-color: var(--espresso);
+      box-shadow: inset 0 0 0 1px var(--espresso);
+    }
+
+    .material-photo-wrap {
+      padding: 10px 10px 0 10px;
+    }
+
+    .material-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+
+    .material-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+
+    .material-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .material-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .material-name {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    .material-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--brass-dark);
+      background-color: var(--bg-travertine);
+      border: 1px solid var(--border-hairline);
+      padding: 2px 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-ligatures: none;
+    }
+
+    .material-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      flex: 1 1 auto;
+    }
+
+    .material-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+    }
+
+    .material-meta {
+      font-family: var(--font-mono);
+      color: var(--ink-secondary);
+      font-variant-ligatures: none;
+    }
+
+    .material-select-btn {
+      background-color: var(--bg-travertine);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .material-select-btn:hover,
+    .material-card.is-active .material-select-btn {
+      background-color: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--bg-linen);
+    }
+
+    /* Editorial ledger below Finish Library */
+    .ledger-section {
+      padding-block: 44px 72px;
+      margin-top: 28px;
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+    }
+
+    .ledger-section .section-heading {
+      margin-bottom: 18px;
+      font-size: 32px;
     }
 
     .ledger-table {
@@ -592,8 +1005,12 @@
     }
 
     /* Architecture tab */
+    .arch-section {
+      padding-block: 40px 72px;
+    }
+
     .arch-intro {
-      max-width: 780px;
+      max-width: 800px;
       margin-bottom: 32px;
     }
 
@@ -625,7 +1042,7 @@
     .code-tab-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
       padding: 12px 16px;
       border-bottom: 1px solid var(--border-hairline);
       background-color: var(--bg-stone);
@@ -644,9 +1061,9 @@
     }
 
     .code-tab-btn[aria-selected="true"] {
-      background-color: var(--bg-linen);
-      border-color: var(--border-strong);
-      color: var(--ink-primary);
+      background-color: var(--espresso);
+      border-color: var(--espresso);
+      color: var(--bg-linen);
       font-weight: 500;
     }
 
@@ -660,7 +1077,7 @@
       color: var(--code-muted);
       font-family: var(--font-mono);
       font-size: 12px;
-      border-bottom: 1px solid #3A3630;
+      border-bottom: 1px solid var(--espresso-rule);
       flex-wrap: wrap;
     }
 
@@ -702,10 +1119,10 @@
     }
 
     .matrix-table thead th {
-      background-color: var(--bg-stone);
+      background-color: var(--espresso);
+      color: var(--bg-linen);
       font-size: 12px;
       font-weight: 600;
-      color: var(--ink-primary);
     }
 
     .matrix-table tbody tr:last-child td {
@@ -717,9 +1134,9 @@
       padding: 2px 8px;
       font-family: var(--font-mono);
       font-size: 12px;
-      background-color: var(--bg-putty);
-      border: 1px solid var(--accent-rule);
-      color: var(--accent-ink);
+      background-color: var(--bg-travertine);
+      border: 1px solid var(--brass-accent);
+      color: var(--brass-dark);
       white-space: nowrap;
       font-variant-ligatures: none;
     }
@@ -728,7 +1145,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(29, 28, 26, 0.44);
+      background-color: rgba(18, 14, 12, 0.56);
       z-index: 40;
     }
 
@@ -738,9 +1155,9 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       background-color: var(--bg-linen);
-      border-left: 1px solid var(--border-strong);
+      border-left: 1px solid var(--espresso-rule);
       z-index: 50;
       display: flex;
       flex-direction: column;
@@ -752,7 +1169,9 @@
       justify-content: space-between;
       gap: 12px;
       padding: 20px 24px;
-      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--espresso);
+      color: var(--bg-linen);
+      border-bottom: 1px solid var(--espresso-rule);
     }
 
     .drawer-title {
@@ -761,35 +1180,37 @@
       font-size: 28px;
       margin: 0;
       line-height: 1.1;
+      color: var(--bg-linen);
     }
 
     .drawer-close {
       width: 36px;
       height: 36px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--espresso-rule);
       border-radius: var(--radius);
-      background-color: var(--bg-putty);
-      color: var(--ink-primary);
+      background-color: var(--espresso-elevated);
+      color: var(--bg-linen);
       font-size: 20px;
       line-height: 1;
       cursor: pointer;
     }
 
     .drawer-close:hover {
-      background-color: var(--ink-primary);
+      background-color: var(--brass-accent);
+      border-color: var(--brass-accent);
       color: var(--bg-linen);
     }
 
     .drawer-tier-banner {
       padding: 12px 24px;
-      background-color: var(--bg-putty);
+      background-color: var(--bg-stone);
       border-bottom: 1px solid var(--border-hairline);
       font-size: 13px;
       color: var(--ink-primary);
     }
 
     .drawer-tier-banner strong {
-      color: var(--accent-ink);
+      color: var(--brass-dark);
     }
 
     .drawer-body {
@@ -806,10 +1227,13 @@
       text-align: center;
       color: var(--ink-secondary);
       border: 1px solid var(--border-hairline);
-      background-color: var(--bg-putty);
+      background-color: var(--bg-travertine);
     }
 
     .cart-item {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border-hairline);
     }
@@ -819,23 +1243,37 @@
       padding-bottom: 0;
     }
 
+    .cart-item-thumb {
+      width: 72px;
+      height: 86px;
+      object-fit: cover;
+      object-position: center 38%;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-stone);
+    }
+
+    .cart-item-content {
+      min-width: 0;
+    }
+
     .cart-item-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 6px;
+      gap: 10px;
+      margin-bottom: 5px;
     }
 
     .cart-item-name {
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14.5px;
+      line-height: 1.3;
       color: var(--ink-primary);
     }
 
     .cart-item-price {
       font-weight: 600;
-      font-size: 15px;
+      font-size: 14.5px;
       white-space: nowrap;
       text-align: right;
     }
@@ -849,7 +1287,7 @@
     }
 
     .cart-item-specs {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-secondary);
       margin-bottom: 10px;
       line-height: 1.45;
@@ -858,9 +1296,10 @@
     .cart-item-sku {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-ink);
+      font-size: 11.5px;
+      color: var(--brass-dark);
       margin-top: 3px;
+      font-variant-ligatures: none;
     }
 
     .cart-item-controls {
@@ -876,7 +1315,7 @@
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       height: 32px;
-      background-color: var(--bg-putty);
+      background-color: var(--bg-travertine);
     }
 
     .mini-stepper button {
@@ -913,7 +1352,7 @@
     .drawer-footer {
       border-top: 1px solid var(--border-hairline);
       padding: 18px 24px 22px;
-      background-color: var(--bg-putty);
+      background-color: var(--bg-travertine);
     }
 
     .freight-control {
@@ -954,7 +1393,7 @@
     }
 
     .totals-row.discount {
-      color: var(--accent-ink);
+      color: var(--brass-dark);
       font-weight: 600;
     }
 
@@ -970,9 +1409,9 @@
     .drawer-summary-btn {
       width: 100%;
       height: 44px;
-      background-color: var(--ink-primary);
+      background-color: var(--espresso);
       color: var(--bg-linen);
-      border: 1px solid var(--ink-primary);
+      border: 1px solid var(--espresso);
       border-radius: var(--radius);
       font-size: 14px;
       font-weight: 600;
@@ -980,8 +1419,8 @@
     }
 
     .drawer-summary-btn:hover {
-      background-color: var(--accent-ink);
-      border-color: var(--accent-ink);
+      background-color: var(--brass-accent);
+      border-color: var(--brass-accent);
     }
 
     .drawer-summary-note {
@@ -995,7 +1434,7 @@
       margin-top: 10px;
       padding: 10px 12px;
       background-color: var(--bg-linen);
-      border: 1px solid var(--accent-rule);
+      border: 1px solid var(--brass-accent);
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-primary);
@@ -1003,13 +1442,13 @@
       word-break: break-word;
     }
 
-    /* Footer */
+    /* Footer (Deep Espresso) */
     .site-footer {
-      border-top: 1px solid var(--border-hairline);
-      background-color: var(--bg-linen);
-      padding-block: 28px;
+      border-top: 1px solid var(--espresso-rule);
+      background-color: var(--espresso);
+      padding-block: 32px;
       font-size: 13px;
-      color: var(--ink-secondary);
+      color: var(--espresso-muted);
     }
 
     .site-footer-inner {
@@ -1020,12 +1459,26 @@
       flex-wrap: wrap;
     }
 
+    .footer-brand-note {
+      color: var(--bg-linen);
+      font-weight: 500;
+    }
+
     /* Responsive rules for tablet and 390px mobile */
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
       .pdp-grid,
-      .ledger-section {
+      .ledger-section,
+      .insitu-header {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
+      }
+
+      .insitu-callouts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .material-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .brand-sub {
@@ -1059,8 +1512,18 @@
 
       .nav-tab {
         padding: 8px 6px;
-        font-size: 13px;
+        font-size: 12px;
         text-align: center;
+        white-space: normal;
+        line-height: 1.25;
+      }
+
+      .product-meta-row {
+        gap: 8px 12px;
+      }
+
+      .sku-readout {
+        font-size: 11.5px;
       }
 
       .bag-trigger {
@@ -1068,12 +1531,16 @@
         font-size: 13px;
       }
 
-      main {
-        padding-block: 24px 48px;
+      .pdp-section {
+        padding-block: 20px 44px;
       }
 
       .photo-frame {
         padding: 8px;
+      }
+
+      .thumb-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .spec-strip {
@@ -1098,8 +1565,26 @@
         font-size: 32px;
       }
 
-      .finish-grid {
+      .finish-grid,
+      .insitu-callouts,
+      .material-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .insitu-band {
+        padding-block: 48px;
+      }
+
+      .insitu-heading {
+        font-size: 32px;
+      }
+
+      .insitu-media-frame {
+        padding: 8px;
+      }
+
+      .insitu-media-frame img {
+        aspect-ratio: 16 / 10;
       }
 
       .qty-action-row {
@@ -1135,7 +1620,7 @@
       <div class="container site-header-inner">
         <div class="brand-mark">
           <span class="brand-name">Mercer &amp; Loom</span>
-          <span class="brand-sub">Architectural Lighting &amp; Cast Brass</span>
+          <span class="brand-sub">Brooklyn Architectural Foundry</span>
         </div>
 
         <nav class="nav-tabs" role="tablist" aria-label="Specimen views">
@@ -1150,125 +1635,303 @@
       </div>
     </header>
 
-    <main class="container">
+    <main>
       <!-- PANEL 1: Interactive Storefront Configurator -->
-      <section id="panel-storefront" role="tabpanel" aria-labelledby="tab-storefront">
-        <div class="pdp-grid">
-          <div class="photo-column">
-            <div class="photo-frame">
-              <img src="./assets/mercer-loom-sconce.jpg" alt="Sutton Fluted Alabaster Sconce in Aged Brass mounted on warm limewash plaster wall above a walnut console" width="1344" height="768">
+      <div id="panel-storefront" role="tabpanel" aria-labelledby="tab-storefront">
+        <section class="container pdp-section" aria-label="Fixture configuration and finish gallery">
+          <div class="pdp-breadcrumb">
+            <div class="pdp-breadcrumb-path">
+              <span>Architectural Lighting</span>
+              <span class="pdp-breadcrumb-sep" aria-hidden="true">/</span>
+              <span>Wall Sconces</span>
+              <span class="pdp-breadcrumb-sep" aria-hidden="true">/</span>
+              <span class="pdp-breadcrumb-current">Sutton Fluted Alabaster Sconce</span>
+            </div>
+            <span class="pdp-series-code">TRADE SPEC SERIES · ML-SC-04</span>
+          </div>
+
+          <div class="pdp-grid">
+            <div class="photo-column">
+              <div class="photo-frame">
+                <div class="photo-stage-wrap">
+                  <img
+                    id="main-product-img"
+                    class="main-hero-img"
+                    src="./assets/mercer-loom-sconce.jpg"
+                    alt="Sutton Fluted Alabaster Sconce in Aged Brass mounted on warm limewash plaster wall above a walnut console"
+                    width="1344"
+                    height="768"
+                  >
+                  <div class="photo-view-badge" id="gallery-view-badge">
+                    <strong>AGED BRASS</strong> · STUDIO VIEW
+                  </div>
+                </div>
+              </div>
+
+              <div class="thumb-strip" role="group" aria-label="Product finish and room installation views">
+                <button type="button" class="thumb-btn" data-gallery-view="aged-brass" aria-pressed="true">
+                  <img src="./assets/mercer-loom-sconce.jpg" alt="Aged Brass studio view">
+                  <span class="thumb-label">Aged Brass</span>
+                  <span class="thumb-sub">Studio Finish</span>
+                </button>
+                <button type="button" class="thumb-btn" data-gallery-view="oil-rubbed-bronze" aria-pressed="false">
+                  <img src="./assets/mercer-loom-bronze.jpg" alt="Oil-Rubbed Bronze studio view">
+                  <span class="thumb-label">Oil-Rubbed Bronze</span>
+                  <span class="thumb-sub">Studio Finish</span>
+                </button>
+                <button type="button" class="thumb-btn" data-gallery-view="satin-nickel" aria-pressed="false">
+                  <img src="./assets/mercer-loom-nickel.jpg" alt="Satin Nickel studio view">
+                  <span class="thumb-label">Satin Nickel</span>
+                  <span class="thumb-sub">Studio Finish</span>
+                </button>
+                <button type="button" class="thumb-btn thumb-corridor" data-gallery-view="corridor" aria-pressed="false">
+                  <img src="./assets/mercer-loom-corridor.jpg" alt="Installed boutique hotel corridor lined with fluted alabaster sconces">
+                  <span class="thumb-label">Installed Corridor</span>
+                  <span class="thumb-sub">In Situ View</span>
+                </button>
+              </div>
+
+              <div class="spec-strip" aria-label="Key fixture dimensions and material summary">
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Dimensions</span>
+                  <span class="spec-cell-value tabular">14.5 H x 5.25 W x 3.75 D in</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Certification</span>
+                  <span class="spec-cell-value">UL / cUL Damp Location</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-cell-label">Body Material</span>
+                  <span class="spec-cell-value">Solid Cast Brass &amp; Alabaster</span>
+                </div>
+              </div>
             </div>
 
-            <div class="spec-strip" aria-label="Key fixture dimensions and material summary">
-              <div class="spec-cell">
-                <span class="spec-cell-label">Dimensions</span>
-                <span class="spec-cell-value tabular">14.5 H x 5.25 W x 3.75 D in</span>
+            <div class="configurator-panel">
+              <div class="product-eyebrow">Sutton Architectural Series</div>
+              <h1 class="product-title">Sutton Fluted Alabaster Sconce</h1>
+
+              <div class="product-meta-row">
+                <span class="price-display tabular" id="live-unit-price">$680.00</span>
+                <span class="sku-readout" id="live-sku">ML-SC-04-AB-120-ELV</span>
+                <span class="lead-readout" id="live-lead-time">Lead time: 3 to 4 weeks</span>
               </div>
-              <div class="spec-cell">
-                <span class="spec-cell-label">Certification</span>
-                <span class="spec-cell-value">UL / cUL Damp Location</span>
+
+              <p class="product-summary">
+                Carved from solid Spanish alabaster with fine vertical fluting and seated in a hand-patinated cast brass backplate. Built to specification for hospitality corridors, residences, and architectural bath suites.
+              </p>
+
+              <div class="config-group">
+                <div class="config-label-row">
+                  <span class="config-label" id="finish-group-label">Hardware Finish</span>
+                  <span class="config-selected-value" id="selected-finish-label">Aged Brass (Included)</span>
+                </div>
+                <div class="finish-grid" role="radiogroup" aria-labelledby="finish-group-label">
+                  <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="finish" data-value="aged-brass">
+                    <span class="swatch-row">
+                      <span class="swatch-dot swatch-aged-brass" aria-hidden="true"></span>
+                      <span class="option-title">Aged Brass</span>
+                    </span>
+                    <span class="option-sub tabular">Included | 3 to 4 wks</span>
+                  </button>
+                  <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="finish" data-value="oil-rubbed-bronze">
+                    <span class="swatch-row">
+                      <span class="swatch-dot swatch-bronze" aria-hidden="true"></span>
+                      <span class="option-title">Oil-Rubbed Bronze</span>
+                    </span>
+                    <span class="option-sub tabular">+$45 | 4 to 5 wks</span>
+                  </button>
+                  <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="finish" data-value="satin-nickel">
+                    <span class="swatch-row">
+                      <span class="swatch-dot swatch-nickel" aria-hidden="true"></span>
+                      <span class="option-title">Satin Nickel</span>
+                    </span>
+                    <span class="option-sub tabular">+$35 | 3 to 4 wks</span>
+                  </button>
+                </div>
               </div>
-              <div class="spec-cell">
-                <span class="spec-cell-label">Body Material</span>
-                <span class="spec-cell-value">Solid Cast Brass &amp; Alabaster</span>
+
+              <div class="config-group">
+                <div class="config-label-row">
+                  <span class="config-label" id="voltage-group-label">Voltage Assembly</span>
+                  <span class="config-selected-value" id="selected-voltage-label">120V UL (Included)</span>
+                </div>
+                <div class="segment-grid" role="radiogroup" aria-labelledby="voltage-group-label">
+                  <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="voltage" data-value="120v-ul">
+                    <span class="option-title">120V UL (North America)</span>
+                    <span class="option-sub tabular">Included | Standard driver</span>
+                  </button>
+                  <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="voltage" data-value="240v-ce">
+                    <span class="option-title">240V CE (Export)</span>
+                    <span class="option-sub tabular">+$40 | +1 week lead</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <div class="config-label-row">
+                  <span class="config-label" id="dimming-group-label">Dimming Protocol</span>
+                  <span class="config-selected-value" id="selected-dimming-label">ELV / Triac (Included)</span>
+                </div>
+                <div class="segment-grid" role="radiogroup" aria-labelledby="dimming-group-label">
+                  <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="dimming" data-value="elv-triac">
+                    <span class="option-title">ELV / Triac</span>
+                    <span class="option-sub tabular">Included | Phase-cut</span>
+                  </button>
+                  <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="dimming" data-value="0-10v-commercial">
+                    <span class="option-title">0-10V Commercial</span>
+                    <span class="option-sub tabular">+$65 | Lutron / BMS ready</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="qty-action-row">
+                <div class="qty-stepper" aria-label="Fixture quantity">
+                  <button type="button" class="qty-btn" id="qty-dec" aria-label="Decrease quantity">-</button>
+                  <input type="number" class="qty-input tabular" id="pdp-qty" value="2" min="1" max="48" aria-label="Quantity">
+                  <button type="button" class="qty-btn" id="qty-inc" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="primary-cta tabular" id="add-to-bag-btn">Add to Spec Bag | $1,360.00</button>
+              </div>
+
+              <div class="tier-footnote-row">
+                <span>Trade tier applies automatically: 4 to 7 fixtures (10% off), 8+ fixtures (15% off).</span>
+                <button type="button" class="text-action-btn" id="reset-spec-btn">Reset to base spec</button>
               </div>
             </div>
           </div>
+        </section>
 
-          <div class="configurator-panel">
-            <h1 class="product-title">Sutton Fluted Alabaster Sconce</h1>
-
-            <div class="product-meta-row">
-              <span class="price-display tabular" id="live-unit-price">$680.00</span>
-              <span class="sku-readout" id="live-sku">ML-SC-04-AB-120-ELV</span>
-              <span class="lead-readout" id="live-lead-time">Lead time: 3 to 4 weeks</span>
+        <!-- FULL-BLEED DARK ESPRESSO EDITORIAL BAND: Installed In Situ / Architectural Applications -->
+        <section class="insitu-band" aria-label="Installed in situ hospitality applications">
+          <div class="container">
+            <div class="insitu-header">
+              <div>
+                <p class="band-eyebrow">Installed In Situ · Architectural Applications</p>
+                <h2 class="insitu-heading">Calibrated for Hospitality Corridors &amp; Quiet Private Suites</h2>
+              </div>
+              <p class="insitu-copy">
+                Machined from hand-selected blocks of translucent Spanish alabaster, each Sutton column turns raw LED output into an even, low-glare architectural wash across limewash plaster, travertine floors, and dark walnut millwork.
+              </p>
             </div>
 
-            <p class="product-summary">
-              Carved from solid Spanish alabaster with fine vertical fluting and seated in a hand-patinated cast brass backplate. Built to specification for hospitality corridors, residences, and architectural bath suites.
+            <div class="insitu-media-frame">
+              <img
+                src="./assets/mercer-loom-corridor.jpg"
+                alt="Boutique hospitality corridor lined on both limewash plaster walls with glowing fluted Spanish alabaster sconces leading to an arched walnut door"
+                width="1344"
+                height="768"
+              >
+            </div>
+
+            <div class="insitu-callouts">
+              <div class="insitu-callout-card">
+                <span class="insitu-callout-k">Color Temperature</span>
+                <span class="insitu-callout-v tabular">2700K Warm Dim</span>
+                <p class="insitu-callout-d">Smooth warm-dim curve shifts down to 2200K candlelight warmth with 95+ CRI rendering.</p>
+              </div>
+              <div class="insitu-callout-card">
+                <span class="insitu-callout-k">Stone Diffuser</span>
+                <span class="insitu-callout-v">Solid Spanish Alabaster</span>
+                <p class="insitu-callout-d">Precision CNC-fluted natural stone cylinders with unique translucent mineral veining.</p>
+              </div>
+              <div class="insitu-callout-card">
+                <span class="insitu-callout-k">Listing &amp; Compliance</span>
+                <span class="insitu-callout-v">UL Damp-Location</span>
+                <p class="insitu-callout-d">UL and cUL certified for hospitality corridors, covered entries, and luxury bath suites.</p>
+              </div>
+              <div class="insitu-callout-card">
+                <span class="insitu-callout-k">Foundry Schedule</span>
+                <span class="insitu-callout-v tabular">4-Week Custom Lead</span>
+                <p class="insitu-callout-d">Assembled, bench-tested, and packed in foam-lined wood crates in our Brooklyn foundry.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINISH LIBRARY & MATERIALITY STRIP -->
+        <section class="container finish-library-section" aria-label="Finish library and cast brass materiality">
+          <div class="library-header">
+            <div>
+              <p class="section-eyebrow-light">Finish Library &amp; Materiality</p>
+              <h2 class="section-heading">Three Hand-Patinated Cast Brass Finishes</h2>
+            </div>
+            <p class="library-subcopy">
+              Every backplate is sand-cast from solid architectural brass and finished to order. Select any material study below to load its finish and pricing directly in the configurator.
             </p>
-
-            <div class="config-group">
-              <div class="config-label-row">
-                <span class="config-label" id="finish-group-label">Hardware Finish</span>
-                <span class="config-selected-value" id="selected-finish-label">Aged Brass (Included)</span>
-              </div>
-              <div class="finish-grid" role="radiogroup" aria-labelledby="finish-group-label">
-                <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="finish" data-value="aged-brass">
-                  <span class="swatch-row">
-                    <span class="swatch-dot swatch-aged-brass" aria-hidden="true"></span>
-                    <span class="option-title">Aged Brass</span>
-                  </span>
-                  <span class="option-sub tabular">Included | 3 to 4 wks</span>
-                </button>
-                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="finish" data-value="oil-rubbed-bronze">
-                  <span class="swatch-row">
-                    <span class="swatch-dot swatch-bronze" aria-hidden="true"></span>
-                    <span class="option-title">Oil-Rubbed Bronze</span>
-                  </span>
-                  <span class="option-sub tabular">+$45 | 4 to 5 wks</span>
-                </button>
-                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="finish" data-value="satin-nickel">
-                  <span class="swatch-row">
-                    <span class="swatch-dot swatch-nickel" aria-hidden="true"></span>
-                    <span class="option-title">Satin Nickel</span>
-                  </span>
-                  <span class="option-sub tabular">+$35 | 3 to 4 wks</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="config-group">
-              <div class="config-label-row">
-                <span class="config-label" id="voltage-group-label">Voltage Assembly</span>
-                <span class="config-selected-value" id="selected-voltage-label">120V UL (Included)</span>
-              </div>
-              <div class="segment-grid" role="radiogroup" aria-labelledby="voltage-group-label">
-                <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="voltage" data-value="120v-ul">
-                  <span class="option-title">120V UL (North America)</span>
-                  <span class="option-sub tabular">Included | Standard driver</span>
-                </button>
-                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="voltage" data-value="240v-ce">
-                  <span class="option-title">240V CE (Export)</span>
-                  <span class="option-sub tabular">+$40 | +1 week lead</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="config-group">
-              <div class="config-label-row">
-                <span class="config-label" id="dimming-group-label">Dimming Protocol</span>
-                <span class="config-selected-value" id="selected-dimming-label">ELV / Triac (Included)</span>
-              </div>
-              <div class="segment-grid" role="radiogroup" aria-labelledby="dimming-group-label">
-                <button type="button" class="option-btn" role="radio" aria-checked="true" data-group="dimming" data-value="elv-triac">
-                  <span class="option-title">ELV / Triac</span>
-                  <span class="option-sub tabular">Included | Phase-cut</span>
-                </button>
-                <button type="button" class="option-btn" role="radio" aria-checked="false" data-group="dimming" data-value="0-10v-commercial">
-                  <span class="option-title">0-10V Commercial</span>
-                  <span class="option-sub tabular">+$65 | Lutron / BMS ready</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="qty-action-row">
-              <div class="qty-stepper" aria-label="Fixture quantity">
-                <button type="button" class="qty-btn" id="qty-dec" aria-label="Decrease quantity">-</button>
-                <input type="number" class="qty-input tabular" id="pdp-qty" value="2" min="1" max="48" aria-label="Quantity">
-                <button type="button" class="qty-btn" id="qty-inc" aria-label="Increase quantity">+</button>
-              </div>
-              <button type="button" class="primary-cta tabular" id="add-to-bag-btn">Add to Spec Bag | $1,360.00</button>
-            </div>
-
-            <div class="tier-footnote-row">
-              <span>Trade tier applies automatically: 4 to 7 fixtures (10% off), 8+ fixtures (15% off).</span>
-              <button type="button" class="text-action-btn" id="reset-spec-btn">Reset to base spec</button>
-            </div>
           </div>
-        </div>
 
-        <div class="ledger-section">
+          <div class="material-grid">
+            <article class="material-card is-active" data-material-card="aged-brass">
+              <div class="material-photo-wrap">
+                <img src="./assets/mercer-loom-sconce.jpg" alt="Aged Brass finish close-up on limewash plaster wall">
+              </div>
+              <div class="material-body">
+                <div class="material-top">
+                  <div class="material-name-wrap">
+                    <span class="swatch-dot swatch-aged-brass" aria-hidden="true"></span>
+                    <h3 class="material-name">Aged Brass</h3>
+                  </div>
+                  <span class="material-code">CODE: AB</span>
+                </div>
+                <p class="material-desc">
+                  Living hand-burnished brass patina waxed by hand. Deepens gradually over time while complementing warm plaster and walnut cabinetry.
+                </p>
+                <div class="material-foot">
+                  <span class="material-meta tabular">Included · 3 to 4 wks</span>
+                  <button type="button" class="material-select-btn" data-select-finish="aged-brass">Active Finish</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="material-card" data-material-card="oil-rubbed-bronze">
+              <div class="material-photo-wrap">
+                <img src="./assets/mercer-loom-bronze.jpg" alt="Oil-Rubbed Bronze fluted alabaster sconce finish close-up">
+              </div>
+              <div class="material-body">
+                <div class="material-top">
+                  <div class="material-name-wrap">
+                    <span class="swatch-dot swatch-bronze" aria-hidden="true"></span>
+                    <h3 class="material-name">Oil-Rubbed Bronze</h3>
+                  </div>
+                  <span class="material-code">CODE: OB</span>
+                </div>
+                <p class="material-desc">
+                  Dark oxidized bronze with subtle hand-relieved edges that frame the luminous alabaster fluting in crisp architectural contrast.
+                </p>
+                <div class="material-foot">
+                  <span class="material-meta tabular">+$45 · 4 to 5 wks</span>
+                  <button type="button" class="material-select-btn" data-select-finish="oil-rubbed-bronze">Select Bronze</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="material-card" data-material-card="satin-nickel">
+              <div class="material-photo-wrap">
+                <img src="./assets/mercer-loom-nickel.jpg" alt="Satin Nickel fluted alabaster sconce finish close-up">
+              </div>
+              <div class="material-body">
+                <div class="material-top">
+                  <div class="material-name-wrap">
+                    <span class="swatch-dot swatch-nickel" aria-hidden="true"></span>
+                    <h3 class="material-name">Satin Nickel</h3>
+                  </div>
+                  <span class="material-code">CODE: SN</span>
+                </div>
+                <p class="material-desc">
+                  Directionally brushed nickel plated over solid cast brass for cooler stone palettes, modern bath suites, and gallery interiors.
+                </p>
+                <div class="material-foot">
+                  <span class="material-meta tabular">+$35 · 3 to 4 wks</span>
+                  <button type="button" class="material-select-btn" data-select-finish="satin-nickel">Select Nickel</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TECHNICAL & COMMERCIAL SPECIFICATION LEDGER -->
+        <section class="container ledger-section" aria-label="Photometric specifications and trade freight schedule">
           <div>
             <h2 class="section-heading">Photometric &amp; Mounting Ledger</h2>
             <table class="ledger-table">
@@ -1346,12 +2009,13 @@
               </tbody>
             </table>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <!-- PANEL 2: WooCommerce HPOS & PHP Architecture -->
-      <section id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture" hidden>
+      <section id="panel-architecture" class="container arch-section" role="tabpanel" aria-labelledby="tab-architecture" hidden>
         <div class="arch-intro">
+          <p class="section-eyebrow-light">Engineering Proof · WooCommerce HPOS</p>
           <h2 class="section-heading">WooCommerce HPOS Plugin &amp; Theme Architecture</h2>
           <p>
             Every interactive rule in the storefront preview maps directly to the installable PHP 8.1+ extension in <code class="mono">woocommerce-plugin/mercer-loom-spec-cart/mercer-loom-spec-cart.php</code> and the locked block theme specification in <code class="mono">theme/theme.json</code>. No page-builder bloat, no legacy <code class="mono">update_post_meta()</code> order writes, and zero N+1 product queries during cart totals calculation.
@@ -1362,44 +2026,44 @@
           <svg class="diagram-svg" viewBox="0 0 1120 156" role="img" aria-label="Flow from Product Configurator Form to Nonce and Allowlist Validation, Single-Pass Cart Pricing, and HPOS Order Tables">
             <rect x="0" y="0" width="1120" height="156" fill="#FCFBF8"/>
             <!-- Node 1 -->
-            <rect x="16" y="24" width="234" height="108" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.5"/>
+            <rect x="16" y="24" width="234" height="108" rx="2" fill="#F5F1E8" stroke="#191411" stroke-width="1.5"/>
             <text x="34" y="54" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">01 / PDP FORM</text>
-            <text x="34" y="80" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Spec Selection &amp; Nonce</text>
-            <text x="34" y="104" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">ml_finish, ml_voltage</text>
-            <text x="34" y="120" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">wp_nonce_field()</text>
+            <text x="34" y="80" fill="#191411" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Spec Selection &amp; Nonce</text>
+            <text x="34" y="104" fill="#5B5349" font-family="IBM Plex Mono, monospace" font-size="11">ml_finish, ml_voltage</text>
+            <text x="34" y="120" fill="#5B5349" font-family="IBM Plex Mono, monospace" font-size="11">wp_nonce_field()</text>
 
             <!-- Arrow 1 -->
-            <line x1="250" y1="78" x2="296" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
-            <polygon points="296,73 306,78 296,83" fill="#9A6B2F"/>
+            <line x1="250" y1="78" x2="296" y2="78" stroke="#9A6B32" stroke-width="1.5"/>
+            <polygon points="296,73 306,78 296,83" fill="#9A6B32"/>
 
             <!-- Node 2 -->
-            <rect x="306" y="24" width="234" height="108" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.5"/>
+            <rect x="306" y="24" width="234" height="108" rx="2" fill="#F5F1E8" stroke="#191411" stroke-width="1.5"/>
             <text x="324" y="54" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">02 / CART HOOKS</text>
-            <text x="324" y="80" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Allowlist &amp; Session</text>
-            <text x="324" y="104" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">add_cart_item_data</text>
-            <text x="324" y="120" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">get_item_data (esc_html)</text>
+            <text x="324" y="80" fill="#191411" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Allowlist &amp; Session</text>
+            <text x="324" y="104" fill="#5B5349" font-family="IBM Plex Mono, monospace" font-size="11">add_cart_item_data</text>
+            <text x="324" y="120" fill="#5B5349" font-family="IBM Plex Mono, monospace" font-size="11">get_item_data (esc_html)</text>
 
             <!-- Arrow 2 -->
-            <line x1="540" y1="78" x2="586" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
-            <polygon points="586,73 596,78 586,83" fill="#9A6B2F"/>
+            <line x1="540" y1="78" x2="586" y2="78" stroke="#9A6B32" stroke-width="1.5"/>
+            <polygon points="586,73 596,78 586,83" fill="#9A6B32"/>
 
             <!-- Node 3 -->
-            <rect x="596" y="24" width="234" height="108" rx="2" fill="#F4F1EA" stroke="#1D1C1A" stroke-width="1.5"/>
+            <rect x="596" y="24" width="234" height="108" rx="2" fill="#F5F1E8" stroke="#191411" stroke-width="1.5"/>
             <text x="614" y="54" fill="#7A511D" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">03 / TOTALS ENGINE</text>
-            <text x="614" y="80" fill="#1D1C1A" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Single-Pass Trade Tier</text>
-            <text x="614" y="104" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">before_calculate_totals</text>
-            <text x="614" y="120" fill="#59534A" font-family="IBM Plex Mono, monospace" font-size="11">Zero N+1 meta queries</text>
+            <text x="614" y="80" fill="#191411" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">Single-Pass Trade Tier</text>
+            <text x="614" y="104" fill="#5B5349" font-family="IBM Plex Mono, monospace" font-size="11">before_calculate_totals</text>
+            <text x="614" y="120" fill="#5B5349" font-family="IBM Plex Mono, monospace" font-size="11">Zero N+1 meta queries</text>
 
             <!-- Arrow 3 -->
-            <line x1="830" y1="78" x2="876" y2="78" stroke="#9A6B2F" stroke-width="1.5"/>
-            <polygon points="876,73 886,78 876,83" fill="#9A6B2F"/>
+            <line x1="830" y1="78" x2="876" y2="78" stroke="#9A6B32" stroke-width="1.5"/>
+            <polygon points="876,73 886,78 876,83" fill="#9A6B32"/>
 
             <!-- Node 4 -->
-            <rect x="886" y="24" width="218" height="108" rx="2" fill="#1D1C1A" stroke="#1D1C1A" stroke-width="1.5"/>
+            <rect x="886" y="24" width="218" height="108" rx="2" fill="#191411" stroke="#191411" stroke-width="1.5"/>
             <text x="904" y="54" fill="#E0BD86" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500">04 / HPOS STORAGE</text>
             <text x="904" y="80" fill="#FCFBF8" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="600">wc_orders &amp; Item Meta</text>
-            <text x="904" y="104" fill="#D6CEC0" font-family="IBM Plex Mono, monospace" font-size="11">$item-&gt;add_meta_data()</text>
-            <text x="904" y="120" fill="#D6CEC0" font-family="IBM Plex Mono, monospace" font-size="11">$order-&gt;update_meta_data()</text>
+            <text x="904" y="104" fill="#D8CFC0" font-family="IBM Plex Mono, monospace" font-size="11">$item-&gt;add_meta_data()</text>
+            <text x="904" y="120" fill="#D8CFC0" font-family="IBM Plex Mono, monospace" font-size="11">$order-&gt;update_meta_data()</text>
           </svg>
         </div>
 
@@ -1512,7 +2176,7 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
 }</code></pre>
         </div>
 
-        <h2 class="section-heading">HPOS &amp; Security Verification Matrix</h2>
+        <h2 class="section-heading" style="margin-bottom: 18px;">HPOS &amp; Security Verification Matrix</h2>
         <div class="matrix-wrap">
           <table class="matrix-table">
             <thead>
@@ -1561,7 +2225,7 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
 
     <footer class="site-footer">
       <div class="container site-footer-inner">
-        <span>Mercer &amp; Loom is a fictional architectural lighting studio built as a WooCommerce HPOS portfolio concept specimen.</span>
+        <span class="footer-brand-note">Mercer &amp; Loom is a fictional architectural lighting studio built as a WooCommerce HPOS portfolio concept specimen.</span>
         <span>No orders, customer accounts, or payment transactions are processed on this preview.</span>
       </div>
     </footer>
@@ -1626,9 +2290,49 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
       const BASE_SKU = "ML-SC-04";
 
       const FINISHES = {
-        "aged-brass": { label: "Aged Brass", code: "AB", delta: 0, leadOffset: 0 },
-        "oil-rubbed-bronze": { label: "Oil-Rubbed Bronze", code: "OB", delta: 45, leadOffset: 1 },
-        "satin-nickel": { label: "Satin Nickel", code: "SN", delta: 35, leadOffset: 0 }
+        "aged-brass": {
+          label: "Aged Brass",
+          code: "AB",
+          delta: 0,
+          leadOffset: 0,
+          image: "./assets/mercer-loom-sconce.jpg",
+          alt: "Sutton Fluted Alabaster Sconce in Aged Brass mounted on warm limewash plaster wall above a walnut console",
+          badgePrimary: "AGED BRASS",
+          badgeSecondary: "STUDIO VIEW",
+          imgClass: ""
+        },
+        "oil-rubbed-bronze": {
+          label: "Oil-Rubbed Bronze",
+          code: "OB",
+          delta: 45,
+          leadOffset: 1,
+          image: "./assets/mercer-loom-bronze.jpg",
+          alt: "Sutton Fluted Alabaster Sconce in Oil-Rubbed Bronze close-up showing glowing carved Spanish alabaster on plaster wall",
+          badgePrimary: "OIL-RUBBED BRONZE",
+          badgeSecondary: "STUDIO VIEW",
+          imgClass: "is-closeup"
+        },
+        "satin-nickel": {
+          label: "Satin Nickel",
+          code: "SN",
+          delta: 35,
+          leadOffset: 0,
+          image: "./assets/mercer-loom-nickel.jpg",
+          alt: "Sutton Fluted Alabaster Sconce in Satin Nickel close-up with hand-brushed nickel backplate and warm fluted alabaster",
+          badgePrimary: "SATIN NICKEL",
+          badgeSecondary: "STUDIO VIEW",
+          imgClass: "is-closeup"
+        }
+      };
+
+      const GALLERY_EXTRAS = {
+        "corridor": {
+          image: "./assets/mercer-loom-corridor.jpg",
+          alt: "Boutique hospitality corridor lined on both walls with glowing Sutton Fluted Alabaster Sconces",
+          badgePrimary: "IN SITU",
+          badgeSecondary: "HOSPITALITY CORRIDOR",
+          imgClass: "is-corridor"
+        }
       };
 
       const VOLTAGES = {
@@ -1650,6 +2354,7 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
 
       const state = {
         finish: "aged-brass",
+        galleryView: "aged-brass",
         voltage: "120v-ul",
         dimming: "elv-triac",
         qty: 2,
@@ -1672,6 +2377,9 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
       const openCartBtn = document.getElementById("open-cart-btn");
       const closeCartBtn = document.getElementById("close-cart-btn");
       const headerBagCount = document.getElementById("header-bag-count");
+
+      const mainProductImg = document.getElementById("main-product-img");
+      const galleryViewBadge = document.getElementById("gallery-view-badge");
 
       const liveUnitPrice = document.getElementById("live-unit-price");
       const liveSku = document.getElementById("live-sku");
@@ -1710,6 +2418,7 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
         return {
           finishLabel: f.label,
           finishDelta: f.delta,
+          finishImage: f.image,
           voltageLabel: v.label,
           voltageDelta: v.delta,
           dimmingLabel: d.label,
@@ -1724,6 +2433,42 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
         if (totalUnits >= 8) return 0.15;
         if (totalUnits >= 4) return 0.10;
         return 0;
+      }
+
+      function renderGallery() {
+        const viewData = FINISHES[state.galleryView] || GALLERY_EXTRAS[state.galleryView] || FINISHES["aged-brass"];
+        if (mainProductImg.getAttribute("src") !== viewData.image) {
+          mainProductImg.setAttribute("src", viewData.image);
+        }
+        mainProductImg.setAttribute("alt", viewData.alt);
+        mainProductImg.className = "main-hero-img" + (viewData.imgClass ? " " + viewData.imgClass : "");
+        galleryViewBadge.innerHTML = "<strong>" + viewData.badgePrimary + "</strong> &middot; " + viewData.badgeSecondary;
+
+        document.querySelectorAll(".thumb-btn[data-gallery-view]").forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-gallery-view") === state.galleryView;
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+      }
+
+      function renderMaterialCards() {
+        document.querySelectorAll("[data-material-card]").forEach(function (card) {
+          const finishKey = card.getAttribute("data-material-card");
+          const isActive = finishKey === state.finish;
+          card.classList.toggle("is-active", isActive);
+          const btn = card.querySelector("[data-select-finish]");
+          if (btn) {
+            if (isActive) {
+              btn.textContent = "Active Finish";
+            } else {
+              const shortNames = {
+                "aged-brass": "Select Brass",
+                "oil-rubbed-bronze": "Select Bronze",
+                "satin-nickel": "Select Nickel"
+              };
+              btn.textContent = shortNames[finishKey] || "Select Finish";
+            }
+          }
+        });
       }
 
       function renderConfigurator() {
@@ -1744,6 +2489,9 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
           const val = btn.getAttribute("data-value");
           btn.setAttribute("aria-checked", state[group] === val ? "true" : "false");
         });
+
+        renderGallery();
+        renderMaterialCards();
       }
 
       function renderCart() {
@@ -1788,7 +2536,14 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
             ? '<span class="cart-item-strike">' + formatCurrency(lineRaw) + '</span>' + formatCurrency(lineNet)
             : formatCurrency(lineRaw);
 
-          row.innerHTML =
+          const thumb = document.createElement("img");
+          thumb.className = "cart-item-thumb";
+          thumb.src = spec.finishImage;
+          thumb.alt = "Sutton Sconce in " + spec.finishLabel;
+
+          const content = document.createElement("div");
+          content.className = "cart-item-content";
+          content.innerHTML =
             '<div class="cart-item-top">' +
               '<div class="cart-item-name">Sutton Fluted Alabaster Sconce</div>' +
               '<div class="cart-item-price tabular">' + priceHtml + '</div>' +
@@ -1806,6 +2561,9 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
               '</div>' +
               '<button type="button" class="remove-item-btn" data-cart-remove="' + idx + '">Remove</button>' +
             '</div>';
+
+          row.appendChild(thumb);
+          row.appendChild(content);
 
           cartItemsList.appendChild(row);
         });
@@ -1860,12 +2618,41 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
         }
       }
 
+      // Configurator option buttons (finish swaps main PDP image automatically)
       document.querySelectorAll(".option-btn[data-group]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const group = btn.getAttribute("data-group");
           const value = btn.getAttribute("data-value");
           state[group] = value;
+          if (group === "finish") {
+            state.galleryView = value;
+          }
           renderConfigurator();
+        });
+      });
+
+      // Thumbnail strip clicks (finish thumbs also sync finish spec; corridor switches view only)
+      document.querySelectorAll(".thumb-btn[data-gallery-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const viewKey = btn.getAttribute("data-gallery-view");
+          state.galleryView = viewKey;
+          if (FINISHES[viewKey]) {
+            state.finish = viewKey;
+          }
+          renderConfigurator();
+        });
+      });
+
+      // Materiality library cards sync finish + jump up smoothly to configurator
+      document.querySelectorAll("[data-select-finish]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const finishKey = btn.getAttribute("data-select-finish");
+          if (FINISHES[finishKey]) {
+            state.finish = finishKey;
+            state.galleryView = finishKey;
+            renderConfigurator();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
         });
       });
 
@@ -1887,6 +2674,7 @@ $net_subtotal = (<span class="tok-kw">float</span>) $cart-&gt;get_cart_contents_
 
       resetSpecBtn.addEventListener("click", function () {
         state.finish = "aged-brass";
+        state.galleryView = "aged-brass";
         state.voltage = "120v-ul";
         state.dimming = "elv-triac";
         state.qty = 1;

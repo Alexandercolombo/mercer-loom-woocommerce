@@ -111,10 +111,29 @@ for (const target of htmlTargets) {
   if (target.isSlide) {
     check(`${target.rel} enforces 1600px x 1200px canvas`, html.includes("width: 1600px;") && html.includes("height: 1200px;"));
     check(`${target.rel} enforces overflow: hidden`, /overflow:\s*hidden;/.test(html));
-    check(`${target.rel} enforces 72px safe outer padding`, /padding:\s*72px;/.test(html));
+    if (target.rel === "slides/slide-1.html") {
+      check(`${target.rel} uses full-bleed espresso cover framing`, html.includes("#16120F") && /padding:\s*28px\s+36px\s+32px;/.test(html));
+    } else {
+      check(`${target.rel} enforces 72px safe outer padding`, /padding:\s*72px;/.test(html));
+    }
   } else {
     check(`${target.rel} implements accessible cart drawer (role="dialog", aria-modal, inert)`, html.includes('role="dialog"') && html.includes('aria-modal="true"') && html.includes("pageShell.inert"));
   }
+}
+
+// 3b. Verify all 4 staged studio & architectural images exist in both preview/assets and slides/assets
+const requiredAssets = [
+  "mercer-loom-sconce.jpg",
+  "mercer-loom-bronze.jpg",
+  "mercer-loom-nickel.jpg",
+  "mercer-loom-corridor.jpg"
+];
+
+for (const asset of requiredAssets) {
+  const previewPath = path.join(ROOT, "preview/assets", asset);
+  const slidePath = path.join(ROOT, "slides/assets", asset);
+  check(`preview/assets/${asset} exists on disk`, fs.existsSync(previewPath), previewPath);
+  check(`slides/assets/${asset} exists on disk`, fs.existsSync(slidePath), slidePath);
 }
 
 // 4. Global hygiene checks across all deliverables (zero em dashes, zero AI mentions, zero contact leaks)
